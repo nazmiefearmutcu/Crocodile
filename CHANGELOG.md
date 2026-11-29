@@ -4,6 +4,39 @@ All notable changes to the **Crocodile** project — published as **Crypcodile**
 
 ---
 
+## [0.6.0] - 2026-11-29
+
+Every market's tables can be filled now, open or closed: a derived tape where no publisher states one, real tops of book for US and European shares, and the regular session of every exchange.
+
+### Added
+
+- **A tape and a side where no publisher states them (`crocodile.core.tape`, `crocodile.equity.universal.live.tape`).** `bar_prints` turns a session's one-minute bars into one print per minute that traded (the minute's volume at its close, stamped with the bar's start) and infers each print's side by the tick rule on consecutive closes; `TickRule` is the same inference for a stream, and `session_range_profile` spreads a session known only by its figures over its own range, peaking at its typical price. `bar_print_records` turns derived prints into `Trade` records. The arithmetic lives in `crocodile.core.tape`, which loads no data source.
+- **Cboe's own books for US and European shares (`crocodile.equity.universal.live.sources.cboe_books`).** `CboeUsLive` (`cboe_bzx`) reads the BZX symbol file and `CboeEuropeLive` (`cboe_europe`) the CXE and BXE files: each is one keyless CSV of every symbol the book traded or quoted that day, with the best bid and ask and their sizes, the last trade and the volume. They answer for Nasdaq and NYSE listings and for London, Paris, Amsterdam, Brussels, Lisbon, Xetra, SIX, Milan, Madrid, Stockholm, Copenhagen, Helsinki, Oslo, Dublin and Vienna, ahead of the last-price sources and behind an exchange's own top of book. London prices are in pence (`price_scale` 2).
+- **Aquis.** The Aquis Stock Exchange is read from Yahoo's `.AQ` chart: one-minute bars and a last price (`src/crocodile/equity/universal/live/data/yahoo_extra.csv`).
+- **`ExchangeInfo.open_local`.** `exchanges.csv` gains an `open_local` column: the start of each exchange's regular session in its own zone.
+- **`LiveSnapshot.last_known`.** The last price, or the previous close when nothing traded this session.
+- **Provenance bases.** `minute_bar_print` is DERIVED (a minute's volume as one print, scored `min(1, 60 / interval_s)`); `session_range_profile` is SYNTHETIC (scored `min(1, bars / 390)`).
+
+### Changed
+
+- **Every exchange states its regular session.** The 104 rows without a library calendar used to open at local midnight and close at 23:00 when the table had no time, so a market with unknown hours looked open all night. All 172 exchanges now carry an opening and a closing time: 13 measured from Yahoo's chart answer on 2026-11-29 (`open_local:measured`), one from the exchange's own calendar and 90 compiled from published hours (`curated`, the weakest class, which a measurement replaces). 68 of the 172 exchanges have a library calendar, as before.
+- **A board that states only the previous close is the chain's last resort.** `LiveFeed.poll` returns such an answer when no source of the market's chain has a last price or a book, so a market read before its open (or a listing that did not trade) still says where it last traded; `last` stays `None` and `LiveSnapshot.last_known` gives the close. `LiveSnapshot.is_empty` is unchanged, so a chain still moves on to a source with a last price.
+- **Package version 0.6.0.**
+
+### Fixed
+
+- **Six markets traded Sunday to Thursday but were treated as Monday to Friday.** Iraq, Algiers, the Maldives, Libya, Muscat and Nepal now have a Friday-Saturday weekend (`weekend:curated`).
+
+### Compatibility and limits
+
+- **The allow-list is unchanged:** 172 exchanges, of which 68 of the 172 exchanges have a library calendar.
+- **A derived print is not a trade the exchange reported.** A `minute_bar_print` record stands for a whole minute of trading at its close; the number of trades, their prices and the true aggressor sides are lost, and the tick rule's side is an inference. A `session_range_profile` is a model of where a session traded, not an observation.
+- **Cboe's book is a venue's book.** Its quotes and prints are Cboe's own, a fraction of each market's consolidated trading; outside the session its quotes are zero and the snapshot is a last price only. Cboe's CDN refreshes the files at most every 30 seconds.
+- **Curated hours are compiled, not measured.** Ninety exchanges' sessions come from published hours without a live citation; a lunch break is not modelled, and holidays outside the library calendars remain unknown.
+- **Still without a keyless source:** 35 of the 167 markets open by default (Berlin's Yahoo suffix no longer answers; Malta, Barbados and Mauritius publish boards in a shape the site engine does not read; Jamaica answers a browser but refuses the engine's own User-Agent with a 403, and Trinidad, Ukraine, Armenia and Namibia are behind bot walls).
+
+---
+
 ## [0.5.0] - 2026-11-15
 
 Release notes: [docs/release-notes-0.5.0.md](docs/release-notes-0.5.0.md). Measured coverage: [docs/live-coverage.md](docs/live-coverage.md).

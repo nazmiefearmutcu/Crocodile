@@ -220,6 +220,35 @@ async def test_an_empty_snapshot_counts_as_nothing(monkeypatch: pytest.MonkeyPat
     assert len(deep.calls) == 1
 
 
+async def test_a_previous_close_alone_is_the_chains_last_resort(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def closed_board(listings: Sequence[LiveListing], captured_ns: int) -> list[LiveSnapshot]:
+        return [
+            LiveSnapshot(
+                source="deep",
+                listing=listing,
+                symbol_raw=listing.local_symbol,
+                captured_ns=captured_ns,
+                prev_close=99.5,
+            )
+            for listing in listings
+        ]
+
+    deep = make_source("deep", tier=LiveTier.L2, answer=closed_board)
+    shallow = make_source("shallow", tier=LiveTier.LAST, answer=answering("shallow", last=11.0))
+    feed = _feed(monkeypatch, [deep, shallow], Clock())
+    # A source further down the chain with a last price wins over the previous close.
+    snapshot = await feed.poll(THYAO)
+    assert snapshot is not None and snapshot.source == "shallow"
+
+    alone = make_source("alone", tier=LiveTier.L2, answer=closed_board)
+    feed = _feed(monkeypatch, [alone], Clock())
+    snapshot = await feed.poll(THYAO)
+    assert snapshot is not None and snapshot.source == "deep"
+    assert snapshot.last is None and snapshot.last_known == 99.5
+
+
 async def test_a_second_poll_inside_the_interval_returns_the_cached_snapshot(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

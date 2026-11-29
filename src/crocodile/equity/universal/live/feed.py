@@ -57,6 +57,8 @@ log = logging.getLogger(__name__)
 
 _NS_PER_SECOND: Final = 1_000_000_000
 _FAULTS_BEFORE_COOLDOWN: Final = 3
+_PREVIOUS_CLOSE_NS: Final = 15 * 60 * _NS_PER_SECOND
+"""How long a previous-close-only answer stays the chain's last resort."""
 US_LIVE_MIC: Final = "XNAS"
 """A bare US ticker carries no MIC; the live layer needs one to pick a chain. Every US chain
 reads consolidated or aggregator data keyed by ticker alone, so one US MIC stands for all."""
@@ -142,6 +144,7 @@ class LiveFeed:
         self._resting: dict[str, SourceNote] = {}
         self._faults: dict[str, int] = {}
         self._last: dict[tuple[str, LiveListing], tuple[int, LiveSnapshot | None]] = {}
+        self._previous_close: dict[LiveListing, LiveSnapshot] = {}
         self._identified: dict[LiveListing, LiveListing] = {}
 
     @property
@@ -230,8 +233,14 @@ class LiveFeed:
         out: dict[LiveListing, LiveSnapshot] = {}
         for answer in answers:
             requested = asked.get((answer.listing.mic, answer.listing.local_symbol))
-            if requested is not None and not answer.is_empty:
+            if requested is None:
+                continue
+            if not answer.is_empty:
                 out[requested] = answer
+            elif answer.prev_close is not None:
+                # Nothing traded this session, but the board says where the listing last
+                # traded: the chain's last resort, returned only when no source has more.
+                self._previous_close[requested] = answer
         return out
 
     async def poll(
@@ -262,6 +271,9 @@ class LiveFeed:
             self._last[(source.name, listing)] = (now, snapshot)
             if snapshot is not None:
                 return snapshot
+        fallback = self._previous_close.get(listing)
+        if fallback is not None and 0 <= now - fallback.captured_ns <= _PREVIOUS_CLOSE_NS:
+            return fallback
         return None
 
     async def identify(self, listing: LiveListing) -> LiveListing:

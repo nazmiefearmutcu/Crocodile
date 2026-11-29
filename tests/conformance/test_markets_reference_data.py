@@ -56,6 +56,7 @@ EXCHANGE_HEADER = (
     "currency",
     "quote_scale",
     "weekend",
+    "open_local",
     "close_local",
     "xcal_code",
     "tier_research",
@@ -264,6 +265,9 @@ def test_weekend_close_and_tier_fields_are_well_formed() -> None:
         positions = [WEEKDAY_ORDER.index(day) for day in days]
         assert positions == sorted(set(positions)), mic
         assert row["close_local"] == "" or re.fullmatch(r"\d{2}:\d{2}", row["close_local"]), mic
+        assert row["open_local"] == "" or re.fullmatch(r"\d{2}:\d{2}", row["open_local"]), mic
+        if row["open_local"] and row["close_local"]:
+            assert row["open_local"] < row["close_local"], mic
         assert row["tier_research"] in {"A", "B", "C", "D"}, mic
         assert row["sanctioned"] in {"true", "false"}, mic
 
@@ -272,15 +276,32 @@ def test_every_row_states_where_its_weekend_and_close_came_from() -> None:
     for mic, row in _exchange_rows().items():
         notes = _notes(row)
         weekend_tokens = [token for token in notes if token.startswith("weekend:")]
+        open_tokens = [token for token in notes if token.startswith("open_local:")]
         close_tokens = [token for token in notes if token.startswith("close_local:")]
         assert len(weekend_tokens) == 1, mic
+        assert len(open_tokens) == 1, mic
         assert len(close_tokens) == 1, mic
         has_library = bool(row["xcal_code"])
         assert ("weekend:library" in notes) == has_library, mic
+        assert ("open_local:library" in notes) == has_library, mic
         assert ("close_local:library" in notes) == has_library, mic
         if "weekend:unverified" in notes:
             assert row["weekend"] == "SAT,SUN", mic
+        assert ("open_local:unknown" in notes) == (row["open_local"] == ""), mic
         assert ("close_local:unknown" in notes) == (row["close_local"] == ""), mic
+
+
+def test_every_open_market_states_its_regular_session() -> None:
+    """No market that is open by default is left on the midnight-to-23:00 placeholder session.
+
+    A weekday-fallback calendar without an open and a close calls the whole local day a
+    session, so a terminal would show the market as trading at midnight with nothing to show.
+    Every row therefore states both ends of its regular session, from the library, a primary
+    or secondary document, a live measurement (``measured``) or a compiled value (``curated``).
+    """
+    for mic, row in _exchange_rows().items():
+        assert row["open_local"], f"{mic} has no open_local"
+        assert row["close_local"], f"{mic} has no close_local"
 
 
 def test_spot_values_match_the_measured_reference() -> None:
@@ -292,6 +313,15 @@ def test_spot_values_match_the_measured_reference() -> None:
     assert rows["XTAE"]["weekend"] == "SAT,SUN"
     assert "weekend:library" in _notes(rows["XTAE"])
     assert rows["XIST"]["close_local"] == "18:00"
+    assert rows["XIST"]["open_local"] == "10:00"
+    # Measured from Yahoo's chart meta (currentTradingPeriod.regular) on 2026-11-29.
+    assert (rows["DSMD"]["open_local"], rows["DSMD"]["close_local"]) == ("09:30", "13:15")
+    assert "open_local:measured" in _notes(rows["DSMD"])
+    assert (rows["XNSE"]["open_local"], rows["XNSE"]["close_local"]) == ("09:15", "15:30")
+    # Sunday-to-Thursday markets the first build left on a Saturday-Sunday weekend.
+    for mic in ("XIQS", "XALG", "MALX", "XLSM", "XMUS", "XNEP"):
+        assert rows[mic]["weekend"] == "FRI,SAT", mic
+        assert "weekend:curated" in _notes(rows[mic]), mic
     assert rows["XJPX"]["xcal_code"] == "XTKS"
     assert rows["BMEX"]["xcal_code"] == "XMAD"
     assert rows["MISX"]["xcal_code"] == "XMOS"

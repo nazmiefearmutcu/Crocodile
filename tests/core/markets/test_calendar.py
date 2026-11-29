@@ -248,7 +248,8 @@ def test_composite_answers_across_the_upper_bound_without_raising() -> None:
     ]
     assert shanghai.previous_session(date(2027, 1, 1)) == date(2026, 12, 31)
     assert shanghai.previous_session(date(2027, 1, 4)) == date(2027, 1, 1)
-    assert shanghai.session_open_utc(date(2027, 1, 4)) == _utc("2027-01-03T16:00")
+    # Past the library window the fallback opens at the table's open (09:30 Asia/Shanghai).
+    assert shanghai.session_open_utc(date(2027, 1, 4)) == _utc("2027-01-04T01:30")
     assert shanghai.session_break_utc(date(2027, 1, 4)) is None
     delay = timedelta(minutes=45)
     assert shanghai.latest_completed_session(_utc("2027-01-04T08:00"), delay) == date(2027, 1, 4)
@@ -302,6 +303,36 @@ def test_weekday_fallback_uses_weekend_and_close_from_exchanges_csv() -> None:
     assert london.session_open_utc(date(2026, 3, 30)) == _utc("2026-03-29T23:00")
     assert london.session_break_utc(date(2026, 3, 30)) is None
     assert london.previous_session(date(2026, 3, 30)) == date(2026, 3, 27)
+
+
+def test_weekday_fallback_opens_at_the_tables_open_local() -> None:
+    doha = WeekdayFallbackCalendar(
+        _info(
+            tz=ZoneInfo("Asia/Qatar"),
+            weekend=frozenset({4, 5}),
+            open_local=time(9, 30),
+            close_local=time(13, 15),
+        )
+    )
+    # Sunday 2026-11-29: 09:30-13:15 in Doha (UTC+3), not the whole local day.
+    assert doha.is_session(date(2026, 11, 29))
+    assert doha.session_open_utc(date(2026, 11, 29)) == _utc("2026-11-29T06:30")
+    assert doha.session_close_utc(date(2026, 11, 29)) == _utc("2026-11-29T10:15")
+    assert not doha.is_session(date(2026, 11, 27))
+
+
+def test_every_registry_fallback_market_opens_before_it_closes() -> None:
+    for info in ExchangeRegistry().all():
+        if info.xcal_code:
+            continue
+        calendar = calendar_for(info.mic)
+        day = next(
+            date(2026, 11, 23) + timedelta(days=offset)
+            for offset in range(7)
+            if calendar.is_session(date(2026, 11, 23) + timedelta(days=offset))
+        )
+        assert calendar.session_open_utc(day) < calendar.session_close_utc(day), info.mic
+        assert info.open_local is not None, info.mic
 
     cairo = WeekdayFallbackCalendar(
         _info(

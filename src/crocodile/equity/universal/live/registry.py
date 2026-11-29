@@ -35,6 +35,7 @@ from crocodile.equity.universal.live.sites import site_source_classes
 from crocodile.equity.universal.live.sources.asx import AsxLive
 from crocodile.equity.universal.live.sources.b3 import B3Live
 from crocodile.equity.universal.live.sources.boerse_frankfurt import BoerseFrankfurtLive
+from crocodile.equity.universal.live.sources.cboe_books import CboeEuropeLive, CboeUsLive
 from crocodile.equity.universal.live.sources.groww import GrowwLive
 from crocodile.equity.universal.live.sources.naver import NaverLive
 from crocodile.equity.universal.live.sources.sgx import SgxLive
@@ -72,6 +73,8 @@ _DEDICATED: Final[tuple[type[LiveSource], ...]] = (
     AsxLive,
     B3Live,
     TmxLive,
+    CboeUsLive,
+    CboeEuropeLive,
 )
 _FLOOR: Final[tuple[type[LiveSource], ...]] = (TradingViewLive, YahooChartLive)
 

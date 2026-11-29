@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import functools
 import re
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from datetime import date, time
 from types import MappingProxyType
 from typing import Final
@@ -52,6 +52,7 @@ EXCHANGE_COLUMNS: Final = (
     "currency",
     "quote_scale",
     "weekend",
+    "open_local",
     "close_local",
     "xcal_code",
     "tier_research",
@@ -75,6 +76,8 @@ class ExchangeInfo(msgspec.Struct, frozen=True, kw_only=True):
     currency: str
     quote_scale: int
     weekend: frozenset[int]
+    open_local: time | None = None
+    """Start of the regular session in the exchange's zone; ``None`` when not known."""
     close_local: time | None
     xcal_code: str | None
     tier_research: str
@@ -116,6 +119,22 @@ def format_weekend(days: Iterable[int]) -> str:
     return ",".join(WEEKDAY_TOKENS[day] for day in sorted(values))
 
 
+def _local_time(
+    row: Mapping[str, str], column: str, bad: Callable[[str], ReferenceDataError]
+) -> time | None:
+    """An ``HH:MM`` column as a local time; ``None`` when the column is empty."""
+    raw = row[column]
+    if not raw:
+        return None
+    match = _CLOSE_RE.fullmatch(raw)
+    if match is None:
+        raise bad(f"{column} {raw!r} is not HH:MM")
+    try:
+        return time(int(match.group(1)), int(match.group(2)))
+    except ValueError as exc:
+        raise bad(f"{column} {raw!r} is out of range") from exc
+
+
 def parse_exchange_row(row: Mapping[str, str], line: int) -> ExchangeInfo:
     """Validate one ``exchanges.csv`` row. Any violation raises ``ReferenceDataError``."""
 
@@ -144,15 +163,12 @@ def parse_exchange_row(row: Mapping[str, str], line: int) -> ExchangeInfo:
         raise bad(str(exc)) from exc
     if format_weekend(weekend) != row["weekend"]:
         raise bad(f"weekend {row['weekend']!r} is not in Monday-first canonical order")
-    close_local: time | None = None
-    if row["close_local"]:
-        match = _CLOSE_RE.fullmatch(row["close_local"])
-        if match is None:
-            raise bad(f"close_local {row['close_local']!r} is not HH:MM")
-        try:
-            close_local = time(int(match.group(1)), int(match.group(2)))
-        except ValueError as exc:
-            raise bad(f"close_local {row['close_local']!r} is out of range") from exc
+    open_local = _local_time(row, "open_local", bad)
+    close_local = _local_time(row, "close_local", bad)
+    if open_local is not None and close_local is not None and not open_local < close_local:
+        raise bad(
+            f"open_local {row['open_local']!r} is not before close_local {row['close_local']!r}"
+        )
     if row["tier_research"] not in _TIERS:
         raise bad(f"tier_research {row['tier_research']!r} must be A, B, C or D")
     if row["sanctioned"] not in {"true", "false"}:
@@ -165,6 +181,7 @@ def parse_exchange_row(row: Mapping[str, str], line: int) -> ExchangeInfo:
         currency=currency,
         quote_scale=int(row["quote_scale"]),
         weekend=weekend,
+        open_local=open_local,
         close_local=close_local,
         xcal_code=row["xcal_code"] or None,
         tier_research=row["tier_research"],

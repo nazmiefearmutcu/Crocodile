@@ -30,11 +30,12 @@ CAPTURED_NS = 1_794_471_000_000_000_000
 THYAO = LiveListing(mic="XIST", local_symbol="THYAO")
 KFH = LiveListing(mic="XKUW", local_symbol="KFH")
 AAPL = LiveListing(mic="XNAS", local_symbol="AAPL")
-NO_TABLE = LiveListing(mic="AQSE", local_symbol="ABC")
+NO_TABLE = LiveListing(mic="GSXL", local_symbol="ABC")
 THYAO_NAME = "T" + chr(0xFC) + "rk Hava Yollari Anonim Ortakligi"
 
 _EXTRA_MICS = frozenset(
     {
+        "AQSE",
         "BVCA",
         "CHIA",
         "DSMD",
@@ -104,7 +105,7 @@ def test_a_market_in_neither_table_has_no_symbol() -> None:
 def test_extra_suffix_rows_are_dotted_and_allow_listed() -> None:
     table = extra_suffixes()
     assert set(table) == _EXTRA_MICS
-    assert len(table) == 15
+    assert len(table) == 16
     registry = ExchangeRegistry()
     for mic, suffix in table.items():
         assert suffix.startswith("."), mic
@@ -121,7 +122,7 @@ def test_supported_mics_is_the_grammar_plus_the_extra_table() -> None:
     supported = YahooChartLive.supported_mics
     assert supported == grammar | _EXTRA_MICS
     assert "XIST" in supported and "XKUW" in supported
-    assert "AQSE" not in supported
+    assert "GSXL" not in supported
 
 
 def test_serves_follows_the_symbol_spelling() -> None:

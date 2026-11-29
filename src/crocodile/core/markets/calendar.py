@@ -352,8 +352,9 @@ class WeekdayFallbackCalendar:
     """Sessions are the days outside the MIC's weekend; holidays are not known.
 
     A missing bar on a weekday this calendar calls a session is ``no_data``, not a gap. The
-    open is unknown and reported as local midnight; the close is the ``exchanges.csv`` close
-    or ``DEFAULT_FALLBACK_CLOSE``. There is no break and no range limit.
+    open is the ``exchanges.csv`` open, or local midnight when the table does not know it; the
+    close is the ``exchanges.csv`` close or ``DEFAULT_FALLBACK_CLOSE``. There is no break and no
+    range limit.
     """
 
     def __init__(self, info: ExchangeInfo) -> None:
@@ -384,7 +385,8 @@ class WeekdayFallbackCalendar:
 
     def session_open_utc(self, d: date) -> datetime:
         self._require_session(d)
-        return datetime.combine(d, time(0, 0), tzinfo=self.tz).astimezone(UTC)
+        opens = self._info.open_local or time(0, 0)
+        return datetime.combine(d, opens, tzinfo=self.tz).astimezone(UTC)
 
     def session_close_utc(self, d: date) -> datetime:
         self._require_session(d)

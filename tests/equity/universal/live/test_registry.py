@@ -89,7 +89,8 @@ def test_hong_kong_chain_has_tencent_at_last_tier_by_override() -> None:
 
 
 def test_xetra_is_l2_and_frankfurt_floor_is_l1() -> None:
-    assert _names("XETR") == ("boerse_frankfurt", "tradingview", "yahoo_chart")
+    # Cboe Europe's own top of book follows the exchange's ladder, ahead of the floor.
+    assert _names("XETR") == ("boerse_frankfurt", "cboe_europe", "tradingview", "yahoo_chart")
     assert BoerseFrankfurtLive.tier_for("XETR") is LiveTier.L2
     assert BoerseFrankfurtLive.depth_for("XETR") == 10
     assert _names("XFRA") == ("boerse_frankfurt", "tradingview", "yahoo_chart")
@@ -98,7 +99,7 @@ def test_xetra_is_l2_and_frankfurt_floor_is_l1() -> None:
 
 
 def test_swiss_chain_is_the_delayed_official_top_of_book() -> None:
-    assert _names("XSWX") == ("six", "tradingview", "yahoo_chart")
+    assert _names("XSWX") == ("six", "cboe_europe", "tradingview", "yahoo_chart")
     assert SixLive.tier_for("XSWX") is LiveTier.L1
     assert SixLive.delay_s == 900
 

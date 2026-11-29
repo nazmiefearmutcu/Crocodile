@@ -117,5 +117,11 @@ def test_volume_delta_description_names_its_formula() -> None:
     assert "min(1, cadence_s / gap_s)" in describe(BASIS_VOLUME_DELTA)
 
 
-def test_the_module_exports_the_three_names() -> None:
-    assert set(bases.__all__) == {"BASIS_POLLED_BOOK", "BASIS_POLLED_PRINT", "BASIS_VOLUME_DELTA"}
+def test_the_module_exports_the_five_names() -> None:
+    assert set(bases.__all__) == {
+        "BASIS_MINUTE_BAR_PRINT",
+        "BASIS_POLLED_BOOK",
+        "BASIS_POLLED_PRINT",
+        "BASIS_SESSION_RANGE_PROFILE",
+        "BASIS_VOLUME_DELTA",
+    }

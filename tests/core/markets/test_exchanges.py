@@ -34,11 +34,12 @@ def _valid_row() -> dict[str, str]:
         "currency": "TRY",
         "quote_scale": "0",
         "weekend": "SAT,SUN",
+        "open_local": "10:00",
         "close_local": "18:00",
         "xcal_code": "XIST",
         "tier_research": "B",
         "sanctioned": "false",
-        "notes": "weekend:library; close_local:library; xcal:matrix",
+        "notes": "weekend:library; open_local:library; close_local:library; xcal:matrix",
     }
 
 
@@ -49,6 +50,7 @@ def test_get_returns_typed_fields() -> None:
     assert row.currency == "TRY"
     assert row.quote_scale == 0
     assert row.weekend == frozenset({5, 6})
+    assert row.open_local == time(10, 0)
     assert row.close_local == time(18, 0)
     assert row.xcal_code == "XIST"
     assert row.tier_research == "B"
@@ -162,6 +164,7 @@ def test_the_module_exposes_the_spec_columns() -> None:
         "currency",
         "quote_scale",
         "weekend",
+        "open_local",
         "close_local",
         "xcal_code",
         "tier_research",
@@ -177,6 +180,8 @@ def test_the_module_exposes_the_spec_columns() -> None:
         ("sanctioned", "True"),
         ("close_local", "25:00"),
         ("close_local", "9:30"),
+        ("open_local", "24:10"),
+        ("open_local", "18:30"),
         ("tier_research", "E"),
         ("weekend", "SUN,SAT"),
         ("mic", "xist"),
@@ -186,6 +191,8 @@ def test_the_module_exposes_the_spec_columns() -> None:
         "sanctioned-not-lower-case",
         "close-hour-out-of-range",
         "close-not-two-digit-hour",
+        "open-hour-out-of-range",
+        "open-not-before-close",
         "tier-outside-a-to-d",
         "weekend-not-monday-first",
         "mic-lower-case",
@@ -213,3 +220,9 @@ def test_the_packaged_exchange_loader_refuses_a_duplicate_mic(
     with pytest.raises(ReferenceDataError) as caught:
         exchanges._packaged_exchange_index()
     assert "duplicate mic XIST" in str(caught.value)
+
+
+def test_an_empty_open_local_is_unknown_not_midnight() -> None:
+    row = parse_exchange_row({**_valid_row(), "open_local": ""}, line=3)
+    assert row.open_local is None
+    assert row.close_local == time(18, 0)

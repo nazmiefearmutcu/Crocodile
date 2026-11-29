@@ -167,8 +167,24 @@ class LiveSnapshot:
         return self.last
 
     @property
+    def last_known(self) -> float | None:
+        """The last price, or the previous close when nothing has traded this session.
+
+        A board read before its market opens (or on a day the listing did not trade) states the
+        previous close and leaves the last trade blank. That close is still the price the
+        listing last traded at, which is what a closed market's display needs; ``last`` keeps
+        saying that nothing has traded this session.
+        """
+        return self.last if self.last is not None else self.prev_close
+
+    @property
     def is_empty(self) -> bool:
-        """True when the poll carried no price at all: nothing to draw and nothing to store."""
+        """True when the poll carried no price at all: nothing to draw and nothing to store.
+
+        A previous close alone is still empty here, so a chain moves on to a source that has a
+        last price; :meth:`LiveFeed.poll` returns such a snapshot only when no source of the
+        chain had anything better (see ``last_known``).
+        """
         return self.last is None and not self.bids and not self.asks
 
 

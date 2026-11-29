@@ -141,6 +141,7 @@ EXCHANGE_COLUMNS = (
     "currency",
     "quote_scale",
     "weekend",
+    "open_local",
     "close_local",
     "xcal_code",
     "tier_research",
@@ -187,9 +188,14 @@ EXPECTED_FUND_CODES = frozenset(
 MINOR_QUOTE_TOKENS = {"GBX": "GBP", "ZAc": "ZAR", "ILA": "ILS"}
 SANCTIONED_COUNTRIES = frozenset({"BY", "IR", "KP", "RU", "SY"})
 TARGETED_COUNTRIES = frozenset({"VE", "MM", "SD", "LY"})
+# Evidence classes of a curated value. ``primary`` and ``secondary`` cite a document;
+# ``measured`` is a value read from a live answer (the source names the request and its date);
+# ``curated`` is an exchange's published regular session compiled without a live citation, so
+# it is the weakest class and the first a measurement replaces.
 CURATION_FIELDS: dict[str, frozenset[str]] = {
-    "weekend": frozenset({"primary", "secondary"}),
-    "close_local": frozenset({"primary", "secondary"}),
+    "weekend": frozenset({"primary", "secondary", "curated"}),
+    "open_local": frozenset({"primary", "secondary", "measured", "curated"}),
+    "close_local": frozenset({"primary", "secondary", "measured", "curated"}),
     "timezone": frozenset({"library", "primary", "secondary"}),
     "currency": frozenset({"primary", "secondary", "unverified"}),
     "xcal_code": frozenset({"library", "primary", "secondary"}),
@@ -216,6 +222,7 @@ class CurationRow:
 @dataclass(frozen=True)
 class CalendarFacts:
     weekend: frozenset[int]
+    open_local: time
     close_local: time
 
 
@@ -379,9 +386,9 @@ def _validate_curated_value(
 ) -> None:
     if field == "weekend":
         parse_weekend(value)
-    elif field == "close_local":
+    elif field in ("open_local", "close_local"):
         if not re.fullmatch(r"\d{2}:\d{2}", value):
-            raise fail(f"close_local {value!r} for {mic} is not HH:MM")
+            raise fail(f"{field} {value!r} for {mic} is not HH:MM")
         time.fromisoformat(value)
     elif field == "timezone":
         if value not in zoneinfo.available_timezones():
@@ -423,7 +430,12 @@ def library_facts(xc: ModuleType, code: str) -> CalendarFacts:
     ]
     if not closes:
         raise fail(f"{code} has no close time in force on {AS_OF}")
-    return CalendarFacts(weekend=weekend, close_local=closes[-1])
+    opens = [
+        open_ for start, open_ in calendar.open_times if start is None or start.date() <= as_of
+    ]
+    if not opens:
+        raise fail(f"{code} has no open time in force on {AS_OF}")
+    return CalendarFacts(weekend=weekend, open_local=opens[-1], close_local=closes[-1])
 
 
 def _time_text(value: time) -> str:
@@ -508,12 +520,14 @@ def build_exchange_rows(
             xcal_token = ""
 
         if xcal_code:
-            if (mic, "weekend") in curation or (mic, "close_local") in curation:
-                raise fail(f"{mic} is a library row; curated weekend or close is refused")
+            if any((mic, key) in curation for key in ("weekend", "open_local", "close_local")):
+                raise fail(f"{mic} is a library row; curated weekend, open or close is refused")
             facts = library_facts(xc, xcal_code)
             weekend = facts.weekend
+            open_text = _time_text(facts.open_local)
             close_text = _time_text(facts.close_local)
             notes.append("weekend:library")
+            notes.append("open_local:library")
             notes.append("close_local:library")
         else:
             curated_weekend = curation.get((mic, "weekend"))
@@ -523,6 +537,13 @@ def build_exchange_rows(
             else:
                 weekend = DEFAULT_WEEKEND
                 notes.append("weekend:unverified")
+            curated_open = curation.get((mic, "open_local"))
+            if curated_open is not None:
+                open_text = curated_open.value
+                notes.append(f"open_local:{curated_open.evidence}")
+            else:
+                open_text = ""
+                notes.append("open_local:unknown")
             curated_close = curation.get((mic, "close_local"))
             if curated_close is not None:
                 close_text = curated_close.value
@@ -530,6 +551,8 @@ def build_exchange_rows(
             else:
                 close_text = ""
                 notes.append("close_local:unknown")
+            if open_text and close_text and open_text >= close_text:
+                raise fail(f"{mic} opens at {open_text}, not before its close {close_text}")
         if xcal_token:
             notes.append(xcal_token)
         if quote_token:
@@ -556,6 +579,7 @@ def build_exchange_rows(
                 "currency": currency,
                 "quote_scale": str(quote_scale),
                 "weekend": format_weekend(weekend),
+                "open_local": open_text,
                 "close_local": close_text,
                 "xcal_code": xcal_code or "",
                 "tier_research": matrix_row["tier"],

@@ -31,3 +31,216 @@ XSHE,xcal_code,XSHG,secondary,"https://www.tradinghours.com/markets/szse (retrie
 BJSE,xcal_code,XSHG,secondary,"https://markethours.io/market/bse_beijing (retrieved 2026-11-08)","Beijing trades Mon-Fri 09:30-15:00 with a 11:30-13:00 lunch, as the Shanghai calendar does"
 XCNQ,xcal_code,XTSE,secondary,"https://www.tradinghours.com/markets/cnsx (retrieved 2026-11-08)","CSE trades Mon-Fri 09:30-16:00 Toronto time, as the Toronto calendar does; CSE pages not reachable"
 XNGM,xcal_code,XSTO,primary,"https://www.ngm.se/en/tradinghours-and-holidays (retrieved 2026-11-08)","NGM official page: normal trading day 09:00-17:30 CET, as the Stockholm calendar closes"
+APXL,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Australian market hours)
+APXL,close_local,16:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Australian market hours)
+AQSE,open_local,08:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (London market hours)
+AQSE,close_local,16:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (London market hours)
+AQXE,open_local,08:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (London market hours)
+AQXE,close_local,16:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (London market hours)
+BCSE,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+BCSE,close_local,17:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+BCXE,open_local,08:00,curated,regular session compiled 2026-11-29 (no live citation),"general knowledge of the exchange's regular session (Cboe Europe continuous trading, UK time)"
+BCXE,close_local,16:30,curated,regular session compiled 2026-11-29 (no live citation),"general knowledge of the exchange's regular session (Cboe Europe continuous trading, UK time)"
+BIVA,open_local,08:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Mexican market hours)
+BIVA,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Mexican market hours)
+BSEX,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+BSEX,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+BVCA,open_local,09:00,measured,Yahoo chart meta currentTradingPeriod.regular for BNC.CR (read 2026-11-29),exchange-local regular session as Yahoo states it
+BVCA,close_local,13:00,measured,Yahoo chart meta currentTradingPeriod.regular for BNC.CR (read 2026-11-29),exchange-local regular session as Yahoo states it
+CHIA,open_local,10:00,measured,Yahoo chart meta currentTradingPeriod.regular for BHP.XA (read 2026-11-29),exchange-local regular session as Yahoo states it
+CHIA,close_local,16:12,measured,Yahoo chart meta currentTradingPeriod.regular for BHP.XA (read 2026-11-29),exchange-local regular session as Yahoo states it
+DIFX,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (aligned with DFM)
+DIFX,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (aligned with DFM)
+DSMD,open_local,09:30,measured,Yahoo chart meta currentTradingPeriod.regular for QNBK.QA (read 2026-11-29),exchange-local regular session as Yahoo states it
+DSMD,close_local,13:15,measured,Yahoo chart meta currentTradingPeriod.regular for QNBK.QA (read 2026-11-29),exchange-local regular session as Yahoo states it
+GSXL,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (listing venue; no continuous market observed)
+GSXL,close_local,17:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (listing venue; no continuous market observed)
+HSTC,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),"general knowledge of the exchange's regular session (HNX, lunch break 11:30-13:00 not modelled)"
+HSTC,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),"general knowledge of the exchange's regular session (HNX, lunch break 11:30-13:00 not modelled)"
+IEXG,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: regular 09:30-16:00 ET
+IEXG,close_local,16:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: regular 09:30-16:00 ET
+MALX,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+MALX,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+MALX,weekend,"FRI,SAT",curated,regular session compiled 2026-11-29 (no live citation),Maldives Stock Exchange trades Sunday to Thursday
+NEOE,open_local,09:30,measured,Yahoo chart meta currentTradingPeriod.regular for SOXS.NE (read 2026-11-29),exchange-local regular session as Yahoo states it
+NEOE,close_local,16:00,measured,Yahoo chart meta currentTradingPeriod.regular for SOXS.NE (read 2026-11-29),exchange-local regular session as Yahoo states it
+NSXB,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Australian market hours)
+NSXB,close_local,16:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Australian market hours)
+PFTS,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+PFTS,close_local,17:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+ROCO,open_local,09:00,measured,Yahoo chart meta currentTradingPeriod.regular for 6488.TWO (read 2026-11-29),exchange-local regular session as Yahoo states it
+ROCO,close_local,13:30,measured,Yahoo chart meta currentTradingPeriod.regular for 6488.TWO (read 2026-11-29),exchange-local regular session as Yahoo states it
+RSEX,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: Mon-Fri 09:00-12:00 CAT
+RSEX,close_local,12:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: Mon-Fri 09:00-12:00 CAT
+SIMV,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Australian market hours)
+SIMV,close_local,16:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Australian market hours)
+SPBE,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+SPBE,close_local,18:50,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+TGAT,open_local,08:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Tradegate extended hours)
+TGAT,close_local,22:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Tradegate extended hours)
+TRPX,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+TRPX,close_local,17:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+UKEX,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+UKEX,close_local,17:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+VFEX,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: continuous 09:30-13:00 per EODHD
+VFEX,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: continuous 09:30-13:00 per EODHD
+XADS,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),"general knowledge of the exchange's regular session (ADX, Monday to Friday since 2022)"
+XADS,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),"general knowledge of the exchange's regular session (ADX, Monday to Friday since 2022)"
+XALG,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Sunday to Thursday sessions)
+XALG,close_local,11:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Sunday to Thursday sessions)
+XALG,weekend,"FRI,SAT",curated,regular session compiled 2026-11-29 (no live citation),Algiers trades Sunday to Thursday (Friday-Saturday weekend since 2009)
+XAMM,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XAMM,close_local,12:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XARM,open_local,11:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XARM,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBAA,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBAA,close_local,16:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBAB,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBAB,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBAH,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBAH,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBDV,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBDV,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBER,open_local,08:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Boerse Berlin extended hours)
+XBER,close_local,22:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Boerse Berlin extended hours)
+XBEY,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBEY,close_local,12:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBLB,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBLB,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBNV,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBNV,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBOL,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBOL,close_local,13:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBOT,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: conflicting; 10:00-14:00 per Twelve Data
+XBOT,close_local,14:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: conflicting; 10:00-14:00 per Twelve Data
+XBRN,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: 09:00-17:20 third-party claim
+XBRN,close_local,17:20,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: 09:00-17:20 third-party claim
+XBRV,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBRV,close_local,15:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBUL,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBUL,close_local,17:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBVC,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBVC,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBVM,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XBVM,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XCAI,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),"matrix sessions_local: continuous 10:00-14:15, closing auction to 14:30"
+XCAI,close_local,14:30,curated,regular session compiled 2026-11-29 (no live citation),"matrix sessions_local: continuous 10:00-14:15, closing auction to 14:30"
+XCAS,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XCAS,close_local,15:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XCAY,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (listing venue)
+XCAY,close_local,17:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (listing venue)
+XCBO,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: regular 09:30-16:00 ET
+XCBO,close_local,16:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: regular 09:30-16:00 ET
+XCHG,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Sunday to Thursday)
+XCHG,close_local,14:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Sunday to Thursday)
+XCOL,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XCOL,close_local,14:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XCSX,open_local,08:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XCSX,close_local,11:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XDAR,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: continuous to 16:00 per EFG Hermes
+XDAR,close_local,16:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: continuous to 16:00 per EFG Hermes
+XDFM,open_local,10:00,measured,Yahoo chart meta currentTradingPeriod.regular for AIRARABIA.AE (read 2026-11-29),exchange-local regular session as Yahoo states it
+XDFM,close_local,15:00,measured,Yahoo chart meta currentTradingPeriod.regular for AIRARABIA.AE (read 2026-11-29),exchange-local regular session as Yahoo states it
+XDHA,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: prior run cited 10:00-14:30 Sun-Thu
+XDHA,close_local,14:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: prior run cited 10:00-14:30 Sun-Thu
+XDSE,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XDSE,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XECS,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XECS,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XFKA,open_local,09:00,measured,Yahoo chart meta currentTradingPeriod.regular for 2974.F (read 2026-11-29),exchange-local regular session as Yahoo states it
+XFKA,close_local,15:30,measured,Yahoo chart meta currentTradingPeriod.regular for 2974.F (read 2026-11-29),exchange-local regular session as Yahoo states it
+XGHA,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: continuous 10:00-15:00 GMT
+XGHA,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: continuous 10:00-15:00 GMT
+XGSE,open_local,11:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XGSE,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XGUA,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: Mon-Fri 09:30-15:30 per TradingHours
+XGUA,close_local,15:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: Mon-Fri 09:30-15:30 per TradingHours
+XHAN,open_local,08:00,measured,Yahoo chart meta currentTradingPeriod.regular for TT1.HA (read 2026-11-29),exchange-local regular session as Yahoo states it
+XHAN,close_local,22:00,measured,Yahoo chart meta currentTradingPeriod.regular for TT1.HA (read 2026-11-29),exchange-local regular session as Yahoo states it
+XIQS,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Sunday to Thursday)
+XIQS,close_local,12:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Sunday to Thursday)
+XIQS,weekend,"FRI,SAT",curated,regular session compiled 2026-11-29 (no live citation),Iraq Stock Exchange trades Sunday to Thursday
+XJAM,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XJAM,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XKAZ,open_local,11:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (KASE equities session)
+XKAZ,close_local,17:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (KASE equities session)
+XKHA,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XKHA,close_local,12:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XKUW,open_local,09:00,measured,Yahoo chart meta currentTradingPeriod.regular for KFH.KW (read 2026-11-29),exchange-local regular session as Yahoo states it
+XKUW,close_local,12:45,measured,Yahoo chart meta currentTradingPeriod.regular for KFH.KW (read 2026-11-29),exchange-local regular session as Yahoo states it
+XLAO,open_local,08:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XLAO,close_local,11:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XLSM,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Sunday to Thursday)
+XLSM,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Sunday to Thursday)
+XLSM,weekend,"FRI,SAT",curated,regular session compiled 2026-11-29 (no live citation),Libyan Stock Market trades Sunday to Thursday
+XLUS,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XLUS,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XMAE,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XMAE,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XMAL,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XMAL,close_local,12:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XMAU,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: Mon-Fri 10:00-14:30 per EODHD
+XMAU,close_local,14:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: Mon-Fri 10:00-14:30 per EODHD
+XMNT,open_local,11:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XMNT,close_local,16:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XMNX,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XMNX,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XMOL,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XMOL,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XMSW,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),"matrix sessions_local: broker page open 09:30, close 14:30"
+XMSW,close_local,14:30,curated,regular session compiled 2026-11-29 (no live citation),"matrix sessions_local: broker page open 09:30, close 14:30"
+XMUN,open_local,08:00,measured,Yahoo chart meta currentTradingPeriod.regular for NVD.MU (read 2026-11-29),exchange-local regular session as Yahoo states it
+XMUN,close_local,22:00,measured,Yahoo chart meta currentTradingPeriod.regular for NVD.MU (read 2026-11-29),exchange-local regular session as Yahoo states it
+XMUS,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Sunday to Thursday)
+XMUS,close_local,14:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (Sunday to Thursday)
+XMUS,weekend,"FRI,SAT",curated,regular session compiled 2026-11-29 (no live citation),Muscat Stock Exchange trades Sunday to Thursday (Friday-Saturday weekend since 2022)
+XNAI,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XNAI,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XNEC,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: NSX hours page shows 10:00 and 16:00
+XNEC,close_local,16:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: NSX hours page shows 10:00 and 16:00
+XNEP,open_local,11:00,curated,regular session compiled 2026-11-29 (no live citation),"general knowledge of the exchange's regular session (NEPSE, Sunday to Thursday)"
+XNEP,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),"general knowledge of the exchange's regular session (NEPSE, Sunday to Thursday)"
+XNEP,weekend,"FRI,SAT",curated,regular session compiled 2026-11-29 (no live citation),NEPSE trades Sunday to Thursday
+XNGO,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: follows the TSE cash session
+XNGO,close_local,15:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: follows the TSE cash session
+XNSA,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (NGX continuous trading)
+XNSA,close_local,14:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (NGX continuous trading)
+XNSE,open_local,09:15,measured,Yahoo chart meta currentTradingPeriod.regular for RELIANCE.NS (read 2026-11-29),exchange-local regular session as Yahoo states it
+XNSE,close_local,15:30,measured,Yahoo chart meta currentTradingPeriod.regular for RELIANCE.NS (read 2026-11-29),exchange-local regular session as Yahoo states it
+XPAE,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XPAE,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XPOM,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: 10:00-16:00 per the PNGX 2025 trading-days notice
+XPOM,close_local,16:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: 10:00-16:00 per the PNGX 2025 trading-days notice
+XPTY,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XPTY,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XQUI,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (as Guayaquil)
+XQUI,close_local,15:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session (as Guayaquil)
+XSAP,open_local,09:00,measured,Yahoo chart meta currentTradingPeriod.regular for 2928.S (read 2026-11-29),exchange-local regular session as Yahoo states it
+XSAP,close_local,15:30,measured,Yahoo chart meta currentTradingPeriod.regular for 2928.S (read 2026-11-29),exchange-local regular session as Yahoo states it
+XSAT,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: Mon-Fri 09:00-17:25 per TradingHours
+XSAT,close_local,17:25,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: Mon-Fri 09:00-17:25 per TradingHours
+XSPS,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XSPS,close_local,12:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XSSE,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XSSE,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XSTC,open_local,09:00,measured,Yahoo chart meta currentTradingPeriod.regular for VNM.VN (read 2026-11-29),exchange-local regular session as Yahoo states it
+XSTC,close_local,15:00,measured,Yahoo chart meta currentTradingPeriod.regular for VNM.VN (read 2026-11-29),exchange-local regular session as Yahoo states it
+XSTE,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XSTE,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XSWA,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XSWA,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XTEH,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XTEH,close_local,12:30,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XTRN,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: Mon-Fri about 09:30-12:00 per TradingHours
+XTRN,close_local,12:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: Mon-Fri about 09:30-12:00 per TradingHours
+XTUN,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: 09:00-14:10 per African-markets
+XTUN,close_local,14:10,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: 09:00-14:10 per African-markets
+XUGA,open_local,09:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: USE site banner 09:00-13:00 EAT
+XUGA,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: USE site banner 09:00-13:00 EAT
+XULA,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: regular trading 10:00-13:00
+XULA,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: regular trading 10:00-13:00
+XVPA,open_local,10:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XVPA,close_local,15:00,curated,regular session compiled 2026-11-29 (no live citation),general knowledge of the exchange's regular session
+XZIM,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: continuous 09:30-13:00
+XZIM,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: continuous 09:30-13:00
+XNAM,open_local,09:00,primary,https://nsx.com.na/trading/calendar/,"official NSX calendar local listings 09:00-17:00"
