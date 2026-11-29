@@ -26,6 +26,11 @@ Formats.
   ``table_index`` when given); field addresses are header texts, or ``#N`` for the N-th cell
   where the page has no header for it. A page that fills its table with JavaScript has no rows
   in its source and is not a source at all.
+- ``html_items``: the board is a list of elements already present in the page source that is
+  not a table (a price strip of ``<div>`` rows). ``rows`` holds one CSS selector for the row
+  elements; each field address is a CSS selector inside the row, whose text is the value, or
+  ``@attr`` after a selector (``a@href``) for an attribute. A selector that matches nothing in a
+  row is a missing value, never a neighbouring element's.
 
 Numbers. ``number`` is ``plain`` (``1,234.50``) or ``european`` (``1.234,50`` and ``1 234,50``).
 Currency words, percent signs and plus signs around the number are stripped, so ``BWP 5.75``
@@ -123,7 +128,7 @@ class SiteSpec(msgspec.Struct, frozen=True, kw_only=True):
     url: str
     """May hold ``{date}``, replaced with a recent local date in ``date_format``."""
 
-    format: Literal["json", "csv", "xml", "html"]
+    format: Literal["json", "csv", "xml", "html", "html_items"]
     fields: dict[str, str]
     """Canonical field (one of :data:`FIELDS`) to its address in a row."""
 
@@ -393,6 +398,31 @@ def _html_rows(spec: SiteSpec, body: bytes) -> list[Mapping[str, Any]]:
     return out
 
 
+def _html_item_rows(spec: SiteSpec, body: bytes) -> list[Mapping[str, Any]]:
+    """The row elements of an ``html_items`` board, each as ``{address: text}``."""
+    if len(spec.rows) != 1:
+        raise LivePayloadError(spec.id, "an html_items board names exactly one row selector")
+    soup = BeautifulSoup(body.decode(spec.encoding, errors="replace"), "html.parser")
+    elements = [element for element in soup.select(spec.rows[0]) if isinstance(element, Tag)]
+    if not elements:
+        raise LivePayloadError(spec.id, f"no element matches {spec.rows[0]!r}")
+    out: list[Mapping[str, Any]] = []
+    for element in elements:
+        record: dict[str, Any] = {}
+        for address in spec.fields.values():
+            selector, _, attribute = address.partition("@")
+            found = element.select_one(selector) if selector else element
+            if not isinstance(found, Tag):
+                continue
+            if attribute:
+                value = found.get(attribute)
+                record[address] = value if isinstance(value, str) else None
+            else:
+                record[address] = _WS.sub(" ", found.get_text(" ", strip=True))
+        out.append(record)
+    return out
+
+
 def _lookup(spec: SiteSpec, row: Mapping[str, Any], address: str) -> Any:
     if spec.format == "json":
         return _dig(row, address)
@@ -431,6 +461,8 @@ def parse_site(spec: SiteSpec, body: bytes, *, captured_ns: int) -> list[LiveSna
         rows = _csv_rows(spec, body)
     elif spec.format == "xml":
         rows = _xml_rows(spec, body)
+    elif spec.format == "html_items":
+        rows = _html_item_rows(spec, body)
     else:
         rows = _html_rows(spec, body)
     pattern = re.compile(spec.symbol_pattern) if spec.symbol_pattern is not None else None
@@ -612,7 +644,7 @@ class SiteLive(LiveSource):
         return []
 
     def _check_board(self, response: HttpResponse) -> None:
-        if self.spec.format == "html":
+        if self.spec.format in ("html", "html_items"):
             if response.status in (401, 403, 451) or 300 <= response.status <= 399:
                 raise_if_unservable(response, source=self.name, expect="text")
             return

@@ -490,11 +490,11 @@ def test_a_body_that_is_not_json_is_refused() -> None:
 
 def test_every_shipped_spec_validates_and_its_ids_are_unique() -> None:
     specs = load_specs()
-    assert len(specs) == 48
+    assert len(specs) == 50
     ids = [spec.id for spec in specs]
     assert len(set(ids)) == len(ids)
     for spec in specs:
-        assert spec.format in ("json", "csv", "xml", "html")
+        assert spec.format in ("json", "csv", "xml", "html", "html_items")
         assert "symbol" in spec.fields
         assert set(spec.fields) <= set(FIELDS)
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", spec.evidence), spec.id
@@ -586,6 +586,16 @@ def test_the_book_tier_follows_the_mapped_bid_and_ask() -> None:
                 ("HT", "HRHT00RA0005"),
                 ("PODR", "HRPODRRA0004"),
             ],
+        ),
+        (
+            "borza_malta",
+            "borza_malta/home.html",
+            [("APS", None), ("AXR", None), ("BMIT", None), ("BOV", None), ("CPT", None)],
+        ),
+        (
+            "bse_barbados",
+            "bse_barbados/home.html",
+            [("BHL", None), ("ICBL", None), ("EMABDR", None), ("CPFD", None), ("CPFV", None)],
         ),
         (
             "bse_botswana",
@@ -960,3 +970,18 @@ def test_a_source_built_for_a_spec_carries_the_spec_facts() -> None:
     assert cls.max_tier is LiveTier.LAST
     assert cls.supported_mics == frozenset({"XBOT"})
     assert cls.official is SHIPPED["bse_botswana"].official
+
+
+def test_an_html_items_board_reads_each_row_element_by_its_own_selectors() -> None:
+    malta = _parse(_shipped("borza_malta"), _body("borza_malta/home.html"))
+    assert len(malta) == 34
+    bov = next(s for s in malta if s.listing.local_symbol == "BOV")
+    assert (bov.last, bov.currency, bov.volume) == (2.37, "EUR", None)
+    barbados = _parse(_shipped("bse_barbados"), _body("bse_barbados/home.html"))
+    bhl = next(s for s in barbados if s.listing.local_symbol == "BHL")
+    assert (bhl.last, bhl.volume, bhl.currency) == (4.49, 5000.0, "BBD")
+
+
+def test_an_html_items_board_without_its_rows_is_unreadable() -> None:
+    with pytest.raises(LivePayloadError):
+        _parse(_shipped("borza_malta"), b"<html><body><p>maintenance</p></body></html>")

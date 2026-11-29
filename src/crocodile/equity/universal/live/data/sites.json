@@ -971,5 +971,40 @@
   "evidence": "2026-11-12",
   "min_interval_s": 60.0,
   "notes": "SPX Daily Quotes board (Market Statistics > Daily Quotes iframe). Columns by position: 0 Code, 1 Current Market Price, 3 Volume Traded. Header-text addressing is not used because the Closing Quotes group has two sub-columns (Buy/Sell) that the header row does not repeat, so header names are off by one for the cells after it. Closing Buy/Sell and Low/High were left out: the Buy/Sell cells are closing quotes, not a live book."
+ },
+ {
+  "id": "borza_malta",
+  "mic": "XMAL",
+  "url": "https://www.borzamalta.com.mt/",
+  "format": "html_items",
+  "rows": [
+   "div.ticker div.grid-cols-3"
+  ],
+  "fields": {
+   "symbol": "a",
+   "last": "span:nth-of-type(1)"
+  },
+  "currency": "EUR",
+  "attribution": "Source: Malta Stock Exchange (borzamalta.com.mt)",
+  "evidence": "2026-11-29",
+  "notes": "The home page's Latest Equity Prices strip: one div per listed equity with its symbol (a link to /reports/SYMBOL), its last price and its change. 34 equities on 2026-11-29. No volume, bid or ask."
+ },
+ {
+  "id": "bse_barbados",
+  "mic": "XBAB",
+  "url": "https://bse.com.bb/",
+  "format": "html_items",
+  "rows": [
+   "div._ticker-item"
+  ],
+  "fields": {
+   "symbol": "div._title a",
+   "currency": "div._title span",
+   "last": "div._meta span:nth-of-type(1)",
+   "volume": "div._meta span:nth-of-type(3)"
+  },
+  "attribution": "Source: Barbados Stock Exchange (bse.com.bb)",
+  "evidence": "2026-11-29",
+  "notes": "The home page's ticker: one div per security with its instrument code, its trading currency, its last price, its change and its volume. 26 items on 2026-11-29, which also lists five bond and fund lines whose codes the listing grammar refuses."
  }
 ]
