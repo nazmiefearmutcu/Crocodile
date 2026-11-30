@@ -340,3 +340,13 @@ def test_a_hong_kong_code_is_padded_to_yahoos_four_digits(local: str) -> None:
 
 def test_a_five_digit_hong_kong_code_keeps_its_digits() -> None:
     assert yahoo_symbol(LiveListing(mic="XHKG", local_symbol="80737")) == "80737.HK"
+
+
+@pytest.mark.parametrize("local", ["VOLV-B", "VOLV_B", "VOLV.B", "VOLV B"])
+def test_a_nordic_class_share_takes_yahoos_dash(local: str) -> None:
+    assert yahoo_symbol(LiveListing(mic="XSTO", local_symbol=local)) == "VOLV-B.ST"
+
+
+def test_a_nordic_local_without_a_class_is_unchanged() -> None:
+    assert yahoo_symbol(LiveListing(mic="XHEL", local_symbol="NOKIA")) == "NOKIA.HE"
+    assert yahoo_symbol(LiveListing(mic="XCSE", local_symbol="NOVO-B")) == "NOVO-B.CO"

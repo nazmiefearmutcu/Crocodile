@@ -394,3 +394,13 @@ def test_tradingview_module_exports() -> None:
 @pytest.mark.parametrize("local", ["700", "0700", "00700"])
 def test_a_hong_kong_code_loses_its_leading_zeros_for_the_scanner(local: str) -> None:
     assert ticker_of(LiveListing(mic="XHKG", local_symbol=local)) == "HKEX:700"
+
+
+@pytest.mark.parametrize("local", ["VOLV-B", "VOLV_B", "VOLV.B", "VOLV B"])
+def test_a_nordic_class_share_takes_tradingviews_underscore(local: str) -> None:
+    assert ticker_of(LiveListing(mic="XSTO", local_symbol=local)) == "OMXSTO:VOLV_B"
+
+
+def test_only_nordic_markets_change_their_class_separator() -> None:
+    assert ticker_of(LiveListing(mic="XCSE", local_symbol="NOVO-B")) == "OMXCOP:NOVO_B"
+    assert ticker_of(LiveListing(mic="XNYS", local_symbol="BRK.B")) == "NYSE:BRK.B"

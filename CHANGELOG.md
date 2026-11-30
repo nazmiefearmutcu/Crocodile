@@ -29,6 +29,7 @@ Every market's tables can be filled now, open or closed: a derived tape where no
 ### Fixed
 
 - **Hong Kong codes reached only one publisher.** `700`, `0700` and `00700` are one listing, but Yahoo's chart answers only `0700.HK` and TradingView's scanner only `HKEX:700`, so a code typed without Yahoo's padding had no minute bars. `hk_code` (`crocodile.equity.universal.live.base`) spells the code for each source.
+- **Nordic class shares reached only one publisher.** Stockholm, Copenhagen, Helsinki and Iceland write a share class after a space (`VOLV B`); Yahoo answers only `VOLV-B.ST` and TradingView only `OMXSTO:VOLV_B`, and Crocodile itself holds both `VOLV-B` (the Yahoo grammar) and `VOLV_B` (the TradingView universe). `nordic_class` spells the class for each source, so any of the four spellings reaches both (measured 2026-11-30 with VOLV-B and NOVO-B).
 - **Six markets traded Sunday to Thursday but were treated as Monday to Friday.** Iraq, Algiers, the Maldives, Libya, Muscat and Nepal now have a Friday-Saturday weekend (`weekend:curated`).
 
 ### Compatibility and limits

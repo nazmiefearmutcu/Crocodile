@@ -42,10 +42,12 @@ from crocodile.core.markets.usage import UsageClass
 from crocodile.core.ratelimit import budget
 from crocodile.equity.universal.base import is_valid_isin
 from crocodile.equity.universal.live.base import (
+    NORDIC_CLASS_MICS,
     LivePayloadError,
     LiveSource,
     decode_json,
     hk_code,
+    nordic_class,
     to_float,
 )
 from crocodile.equity.universal.live.model import LiveListing, LiveSnapshot, LiveTier
@@ -95,8 +97,13 @@ def _grammar() -> PrefixGrammar:
 def ticker_of(listing: LiveListing) -> str | None:
     """TradingView's ``CODE:LOCAL`` spelling of a listing, or ``None`` without a grammar row.
 
-    A Hong Kong code loses its leading zeros (``0700`` is ``HKEX:700``)."""
-    local = hk_code(listing.local_symbol, 0) if listing.mic == "XHKG" else listing.local_symbol
+    A Hong Kong code loses its leading zeros (``0700`` is ``HKEX:700``) and a Nasdaq Nordic
+    class share takes TradingView's underscore (``VOLV-B`` is ``OMXSTO:VOLV_B``)."""
+    local = listing.local_symbol
+    if listing.mic == "XHKG":
+        local = hk_code(local, 0)
+    elif listing.mic in NORDIC_CLASS_MICS:
+        local = nordic_class(local, "_")
     try:
         return _grammar().to_source(local, listing.mic)
     except (GrammarError, MarketError):

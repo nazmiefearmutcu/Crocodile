@@ -42,10 +42,12 @@ from crocodile.core.markets.grammar import GrammarError, SuffixGrammar, load_gra
 from crocodile.core.markets.usage import UsageClass
 from crocodile.core.ratelimit import budget
 from crocodile.equity.universal.live.base import (
+    NORDIC_CLASS_MICS,
     LivePayloadError,
     LiveSource,
     decode_json,
     hk_code,
+    nordic_class,
     seconds_ns,
     to_float,
 )
@@ -112,8 +114,13 @@ def extra_suffixes() -> Mapping[str, str]:
 def yahoo_symbol(listing: LiveListing) -> str | None:
     """Yahoo's spelling of a listing, or ``None`` when no table has a row for its market.
 
-    A Hong Kong code is padded to Yahoo's four digits (``700`` is ``0700.HK``)."""
-    local = hk_code(listing.local_symbol, 4) if listing.mic == "XHKG" else listing.local_symbol
+    A Hong Kong code is padded to Yahoo's four digits (``700`` is ``0700.HK``) and a Nasdaq
+    Nordic class share takes Yahoo's dash (``VOLV_B`` is ``VOLV-B.ST``)."""
+    local = listing.local_symbol
+    if listing.mic == "XHKG":
+        local = hk_code(local, 4)
+    elif listing.mic in NORDIC_CLASS_MICS:
+        local = nordic_class(local, "-")
     try:
         return _grammar().to_source(local, listing.mic)
     except (GrammarError, MarketError):

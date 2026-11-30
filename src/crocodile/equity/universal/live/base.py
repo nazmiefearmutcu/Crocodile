@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from abc import ABC, abstractmethod
 from collections.abc import Mapping, Sequence
 from datetime import UTC, date, datetime, time
@@ -42,6 +43,7 @@ from crocodile.equity.universal.http import (
 from crocodile.equity.universal.live.model import LiveListing, LiveSnapshot, LiveTier
 
 __all__ = [
+    "NORDIC_CLASS_MICS",
     "LivePayloadError",
     "LiveSource",
     "currency_of",
@@ -49,6 +51,7 @@ __all__ = [
     "hk_code",
     "local_datetime_ns",
     "millis_ns",
+    "nordic_class",
     "seconds_ns",
     "timezone_of",
     "to_float",
@@ -140,6 +143,26 @@ def hk_code(local_symbol: str, width: int) -> str:
         return local_symbol
     bare = local_symbol.lstrip("0") or "0"
     return bare.zfill(width) if width > 0 else bare
+
+
+NORDIC_CLASS_MICS: Final = frozenset({"XCSE", "XHEL", "XICE", "XSTO"})
+"""Nasdaq Nordic markets, whose class shares each publisher spells with its own separator."""
+
+_NORDIC_CLASS: Final = re.compile(r"([A-Z0-9]+)[-_. ]([A-Z0-9]{1,4})")
+
+
+def nordic_class(local_symbol: str, separator: str) -> str:
+    """A Nasdaq Nordic class share in one publisher's spelling: ``VOLV B`` (the exchange's),
+    ``VOLV-B``, ``VOLV_B`` and ``VOLV.B`` are one listing, written with ``separator``.
+
+    Yahoo's chart answers only ``VOLV-B.ST`` and TradingView's scanner only ``OMXSTO:VOLV_B``,
+    and a listing reaches Crocodile under either spelling (the Yahoo grammar's and the
+    TradingView universe's). A local without a short class suffix is returned unchanged.
+    """
+    match = _NORDIC_CLASS.fullmatch(local_symbol)
+    if match is None:
+        return local_symbol
+    return f"{match.group(1)}{separator}{match.group(2)}"
 
 
 def timezone_of(mic: str) -> ZoneInfo:
