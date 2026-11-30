@@ -156,7 +156,7 @@ TRADINGVIEW_GRAMMAR_HEADER = ("tv_code", "mic", "primary", "market", "sample_loc
 
 EXPECTED_YAHOO_GRAMMAR_ROWS = 55
 EXPECTED_GOOGLE_GRAMMAR_ROWS = 3
-EXPECTED_TRADINGVIEW_GRAMMAR_ROWS = 87
+EXPECTED_TRADINGVIEW_GRAMMAR_ROWS = 88
 YAHOO_SAMPLE_STATUSES = frozenset({"verified", "status_only"})
 YAHOO_SEGMENT_SUFFIXES: dict[str, str] = {".KQ": "XKOS"}
 US_COUNTRY = "US"
@@ -179,6 +179,7 @@ EXPECTED_XCAL_ROWS = 68
 EXPECTED_MIC_ROWS = 2889
 EXPECTED_SANCTIONED_ROWS = 5
 EXPECTED_SCALE_2 = frozenset({"XJSE", "XLON", "XTAE"})
+EXPECTED_SCALE_3 = frozenset({"XKUW"})
 EXPECTED_NA_CODES = frozenset(
     {"XAG", "XAU", "XBA", "XBB", "XBC", "XBD", "XDR", "XPD", "XPT", "XSU", "XTS", "XUA", "XXX"}
 )
@@ -199,6 +200,7 @@ CURATION_FIELDS: dict[str, frozenset[str]] = {
     "timezone": frozenset({"library", "primary", "secondary"}),
     "currency": frozenset({"primary", "secondary", "unverified"}),
     "xcal_code": frozenset({"library", "primary", "secondary"}),
+    "quote_scale": frozenset({"primary", "secondary", "measured"}),
 }
 LIBRARY_PROBE_WINDOW = ("2026-11-02", "2026-11-13")
 INSTALL_HINT = (
@@ -396,6 +398,9 @@ def _validate_curated_value(
     elif field == "currency":
         if value not in currencies:
             raise fail(f"currency {value!r} for {mic} is not in ISO 4217")
+    elif field == "quote_scale":
+        if value != "3":
+            raise fail(f"quote_scale {value!r} for {mic}: only a measured scale 3 is curated")
     elif field == "xcal_code" and evidence == "library":
         try:
             alias = xc.resolve_alias(mic)
@@ -503,6 +508,11 @@ def build_exchange_rows(
             else:
                 quote_scale = 0
                 quote_token = "quote_unit:unverified"
+        # A scale the matrix does not know (fils, a thousandth), read off the publishers.
+        curated_scale = curation.get((mic, "quote_scale"))
+        if curated_scale is not None:
+            quote_scale = int(curated_scale.value)
+            quote_token = f"quote_unit:{curated_scale.evidence}"
 
         # Weekend and close, in the order the spec gives: library, curated, default.
         matrix_xcal = matrix_row["calendar_source"].get("exchange_calendars_4_13_2")
@@ -601,6 +611,9 @@ def _check_expected_shape(rows: list[dict[str, str]]) -> None:
     scale_two = {row["mic"] for row in rows if row["quote_scale"] == "2"}
     if scale_two != EXPECTED_SCALE_2:
         raise fail(f"quote_scale 2 rows {sorted(scale_two)} differ from the documented set")
+    scale_three = {row["mic"] for row in rows if row["quote_scale"] == "3"}
+    if scale_three != EXPECTED_SCALE_3:
+        raise fail(f"quote_scale 3 rows {sorted(scale_three)} differ from the documented set")
     sanctioned = {row["mic"] for row in rows if row["sanctioned"] == "true"}
     if len(sanctioned) != EXPECTED_SANCTIONED_ROWS:
         raise fail(f"{len(sanctioned)} sanctioned rows, expected {EXPECTED_SANCTIONED_ROWS}")

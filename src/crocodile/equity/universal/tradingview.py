@@ -368,6 +368,7 @@ _SUPPORTED_MICS: Final[frozenset[str]] = frozenset(
         "XKAR",
         "XKLS",
         "XKRX",
+        "XKUW",
         "XLIM",
         "XLIT",
         "XLJU",

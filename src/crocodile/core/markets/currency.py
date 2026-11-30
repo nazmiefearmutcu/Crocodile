@@ -14,8 +14,9 @@ The packaged list ``iso4217.csv`` is derived from SIX list one (2026-09-17) by
   (Bulgaria is EUR), HRK, ZWL and SLL.
 
 ``parse_quote_unit`` reads the price scale of a quote. It is case-sensitive and
-never strips or guesses. ``KWF``, a Kuwaiti-fils spelling some sources use, is not
-accepted: adding it changes the specification and is a decision for the user.
+never strips or guesses. ``KWF`` is the Kuwaiti dinar in fils (a thousandth, scale 3): both
+publishers that quote Boursa Kuwait spell it so (Yahoo's chart meta and TradingView's
+scanner, measured 2026-11-30), and the owner accepted it that day.
 """
 
 from __future__ import annotations
@@ -61,6 +62,7 @@ MINOR_UNIT_QUOTES: Final[Mapping[str, tuple[str, int]]] = MappingProxyType(
         "ZAc": ("ZAR", 2),
         "ZAC": ("ZAR", 2),
         "ILA": ("ILS", 2),
+        "KWF": ("KWD", 3),
     }
 )
 _CODE_RE: Final = re.compile(r"[A-Z]{3}")
@@ -126,7 +128,8 @@ def parse_quote_unit(raw: str) -> QuoteUnit:
         return QuoteUnit(raw, 0)
     raise UnknownCurrencyError(
         raw,
-        "quote units are case-sensitive; accepted: GBp, GBX, ZAc, ZAC, ILA or an ISO 4217 code",
+        "quote units are case-sensitive; accepted: GBp, GBX, ZAc, ZAC, ILA, KWF "
+        "or an ISO 4217 code",
     )
 
 

@@ -92,6 +92,7 @@ _TRADINGVIEW_MICS = frozenset(
         "XKAR",
         "XKLS",
         "XKRX",
+        "XKUW",
         "XLIM",
         "XLIT",
         "XLJU",
@@ -225,7 +226,7 @@ def test_every_evidence_cell_names_a_known_status_and_a_date(source: str, row: A
     status, _, day = row.evidence.partition(":")
     assert status in EVIDENCE_STATUSES
     # TradingView rows: the 2026-11-08 probes, the 2026-11-11 market sweep (task 11b), or the
-    # 2026-11-30 probes of the two markets that quote in minor units (Tel Aviv, Johannesburg)
+    # 2026-11-30 probes of the markets that quote in minor units (Tel Aviv, Johannesburg, Kuwait)
     dates = {date(2026, 11, 8)}
     if source == "tradingview":
         dates |= {date(2026, 11, 11), date(2026, 11, 30)}
@@ -286,7 +287,7 @@ def _quotes_in_the_market_unit(unit: str, mic: str) -> bool:
         parsed = parse_quote_unit(unit)
     except UnknownCurrencyError:
         return False
-    return parsed.currency == info.currency and parsed.price_scale == info.quote_scale == 2
+    return parsed.currency == info.currency and parsed.price_scale == info.quote_scale > 0
 
 
 def test_tradingview_rows_are_backed_by_the_committed_probes() -> None:

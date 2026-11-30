@@ -155,8 +155,8 @@ def parse_exchange_row(row: Mapping[str, str], line: int) -> ExchangeInfo:
         currency = require_currency(row["currency"])
     except UnknownCurrencyError as exc:
         raise bad(f"currency {row['currency']!r} is not in ISO 4217") from exc
-    if row["quote_scale"] not in {"0", "2"}:
-        raise bad(f"quote_scale {row['quote_scale']!r} must be 0 or 2")
+    if row["quote_scale"] not in {"0", "2", "3"}:
+        raise bad(f"quote_scale {row['quote_scale']!r} must be 0, 2 or 3")
     try:
         weekend = parse_weekend(row["weekend"])
     except ValueError as exc:

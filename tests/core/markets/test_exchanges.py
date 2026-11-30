@@ -64,6 +64,10 @@ def test_minor_unit_markets_carry_quote_scale_2() -> None:
     assert registry.get("XIST").quote_scale == 0
 
 
+def test_kuwait_quotes_in_fils() -> None:
+    assert ExchangeRegistry().get("XKUW").quote_scale == 3
+
+
 def test_by_country_returns_every_row_for_that_country_sorted() -> None:
     registry = ExchangeRegistry()
     de = registry.by_country("DE")
@@ -143,7 +147,7 @@ def test_isweekend_follows_the_weekend_set() -> None:
 
 
 def test_malformed_rows_raise_reference_data_error() -> None:
-    bad_scale = {**_valid_row(), "quote_scale": "3"}
+    bad_scale = {**_valid_row(), "quote_scale": "4"}
     bad_zone = {**_valid_row(), "timezone": "Mars/Olympus"}
     bad_currency = {**_valid_row(), "currency": "try"}
     for row in (bad_scale, bad_zone, bad_currency):

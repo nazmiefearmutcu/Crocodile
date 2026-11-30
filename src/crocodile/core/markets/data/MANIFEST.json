@@ -3,7 +3,7 @@
   "files": {
     "exchanges.csv": {
       "curation": "scripts/markets_reference/curation.csv",
-      "curation_sha256": "a58a687d8f2f59d04825bcaa102458f5b94b0f8fe65515cd1c5a24d485854880",
+      "curation_sha256": "37a153c41b6ffc1d3050edf8bd145249dae9c24f0c6e83aafa495e11e3d7a70e",
       "exchange_calendars_version": "4.13.2",
       "excluded_without_mic": [
         "Ethiopian Securities Exchange (ESX)",
@@ -15,7 +15,7 @@
       "notes": "172 operating MICs from the research matrix, joined to the ISO 10383 snapshot. Weekend and close of the 68 rows with xcal_code come from exchange_calendars (XNAS->XNYS and XTSX->XTSE via the library alias table; XSHE, BJSE, XCNQ and XNGM via curated sibling codes, xcal:sibling); curated rows come from curation.csv; all other rows are SAT,SUN with weekend:unverified. Sanctioned rows follow sanctions.csv (default-closed). Quote scale 2 only for XJSE, XLON and XTAE.",
       "retrieved": "2026-11-08",
       "rows": 172,
-      "sha256": "13ff606c1a78238b8dbb8e3cf42fe61b2b01a23de10660ddc286de20c9f98c06",
+      "sha256": "abb5f381ea8b26b0672f9ac337643930cb498a5456c745a60357b5afe931b9fe",
       "source": "docs/superpowers/research/data/market-matrix-2026-11-08.json",
       "source_sha256_lf": "75d543d9f0165aed1194640aa92a27e8ffe56243a8c1b26592433064696078b8"
     },
@@ -32,8 +32,8 @@
       "license": "Exchange codes observed in TradingView scanner responses; TradingView terms not read (grey source, spec 0); codes are identifiers, no market data is shipped.",
       "notes": "HSTC's measured codes are HNX (primary) and UPCOM (segment XHNX, demoted to 0) since the 2026-11-11 sweep; codes the sweep saw without an unambiguous MIC stay unmapped.",
       "retrieved": "2026-11-08",
-      "rows": 87,
-      "sha256": "0f601f016755fa4b43dd1304d86721b65ee6362276447889c79bc8bd5eb4f160",
+      "rows": 88,
+      "sha256": "11b77f535178f6192d54f05128abc4365fea5ea75d2bd564ca3458efc4bc1256",
       "source": "curated from tests/core/markets/fixtures/tradingview_probe/*.json (scanner responses 2026-11-08, and the 2026-11-11 market sweep for the rows added then)"
     },
     "grammar_yahoo_chart.csv": {

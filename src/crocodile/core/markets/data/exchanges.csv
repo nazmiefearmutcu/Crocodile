@@ -100,7 +100,7 @@ XKAZ,KAZAKHSTAN STOCK EXCHANGE,KZ,Asia/Almaty,KZT,0,"SAT,SUN",11:30,17:00,,D,fal
 XKHA,KHARTOUM STOCK EXCHANGE,SD,Africa/Khartoum,SDG,0,"FRI,SAT",10:00,12:00,,D,false,weekend:secondary; open_local:curated; close_local:curated; sanctions:targeted
 XKLS,BURSA MALAYSIA,MY,Asia/Kuala_Lumpur,MYR,0,"SAT,SUN",09:00,17:00,XKLS,B,false,weekend:library; open_local:library; close_local:library; xcal:matrix
 XKRX,KOREA EXCHANGE (STOCK MARKET),KR,Asia/Seoul,KRW,0,"SAT,SUN",09:00,15:30,XKRX,B,false,weekend:library; open_local:library; close_local:library; xcal:matrix
-XKUW,KUWAIT STOCK EXCHANGE,KW,Asia/Kuwait,KWD,0,"FRI,SAT",09:00,12:45,,D,false,weekend:secondary; open_local:measured; close_local:measured
+XKUW,KUWAIT STOCK EXCHANGE,KW,Asia/Kuwait,KWD,3,"FRI,SAT",09:00,12:45,,D,false,weekend:secondary; open_local:measured; close_local:measured; quote_unit:measured
 XLAO,LAO SECURITIES EXCHANGE,LA,Asia/Vientiane,LAK,0,"SAT,SUN",08:30,11:30,,D,false,weekend:unverified; open_local:curated; close_local:curated
 XLIM,BOLSA DE VALORES DE LIMA,PE,America/Lima,PEN,0,"SAT,SUN",09:00,16:00,XLIM,B,false,weekend:library; open_local:library; close_local:library; xcal:matrix
 XLIS,EURONEXT - EURONEXT LISBON,PT,Europe/Lisbon,EUR,0,"SAT,SUN",08:00,16:30,XLIS,B,false,weekend:library; open_local:library; close_local:library; xcal:matrix

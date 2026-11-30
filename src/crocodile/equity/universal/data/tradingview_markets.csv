@@ -48,7 +48,7 @@ kazakhstan,KZ,404,0,,,2026-11-11,
 kenya,KE,200,60,NSEKE,KES USD,2026-11-11,
 korea,KR,200,4315,KRX,KRW,2026-11-11,
 ksa,SA,200,408,TADAWUL,SAR,2026-11-11,
-kuwait,KW,200,137,KSE,KWF,2026-11-11,"grammar: KSE unmapped (the page quotes KWF, not KWD)"
+kuwait,KW,200,137,KSE,KWF,2026-11-11,"grammar: KSE mapped 2026-11-30 (the page quotes KWF, fils, XKUW's own quote scale 3)"
 latvia,LV,200,12,OMXRSE,EUR,2026-11-11,
 lebanon,LB,404,0,,,2026-11-11,
 lithuania,LT,200,24,OMXVSE,EUR,2026-11-11,

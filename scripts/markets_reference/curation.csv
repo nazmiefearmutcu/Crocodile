@@ -244,3 +244,4 @@ XVPA,close_local,15:00,curated,regular session compiled 2026-11-29 (no live cita
 XZIM,open_local,09:30,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: continuous 09:30-13:00
 XZIM,close_local,13:00,curated,regular session compiled 2026-11-29 (no live citation),matrix sessions_local: continuous 09:30-13:00
 XNAM,open_local,09:00,primary,https://nsx.com.na/trading/calendar/,"official NSX calendar local listings 09:00-17:00"
+XKUW,quote_scale,3,measured,"Yahoo chart meta currency KWF for NBK.KW; TradingView scanner currency KWF for KSE:NBK (both read 2026-11-30)","Boursa Kuwait quotes in fils, a thousandth of a dinar (NBK at 867 is KWD 0.867)"

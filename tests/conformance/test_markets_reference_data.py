@@ -245,10 +245,12 @@ def test_every_exchange_currency_is_in_iso4217() -> None:
         assert row["currency"] in known, (mic, row["currency"])
 
 
-def test_quote_scale_is_0_or_2_and_2_only_where_a_minor_unit_quote_was_verified() -> None:
+def test_quote_scale_is_0_2_or_3_and_only_where_a_minor_unit_quote_was_verified() -> None:
     rows = _exchange_rows()
     for mic, row in rows.items():
-        assert row["quote_scale"] in {"0", "2"}, mic
+        assert row["quote_scale"] in {"0", "2", "3"}, mic
+    assert {mic for mic, row in rows.items() if row["quote_scale"] == "3"} == {"XKUW"}
+    assert "quote_unit:measured" in _notes(rows["XKUW"])
     assert {mic for mic, row in rows.items() if row["quote_scale"] == "2"} == {
         "XJSE",
         "XLON",
@@ -398,7 +400,7 @@ def test_every_manifest_entry_records_hash_rows_date_and_licence() -> None:
     expected_rows = {
         "exchanges.csv": 172,
         "grammar_google_finance.csv": 3,
-        "grammar_tradingview.csv": 87,
+        "grammar_tradingview.csv": 88,
         "grammar_yahoo_chart.csv": 55,
         "iso10383_mic.csv": 2889,
         "iso4217.csv": 165,

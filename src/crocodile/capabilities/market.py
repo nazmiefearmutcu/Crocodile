@@ -419,7 +419,7 @@ _MARKETS_SCHEMA: Final[Mapping[str, pl.DataType]] = {
     "country": pl.String(),  # ISO 3166-1 alpha-2
     "timezone": pl.String(),  # ExchangeInfo.tz.key (IANA)
     "currency": pl.String(),  # ISO 4217 trading currency
-    "quote_scale": pl.Int64(),  # 0 major unit, 2 minor unit (pence, cents, agorot)
+    "quote_scale": pl.Int64(),  # 0 major unit, 2 hundredths (pence, cents, agorot), 3 fils
     "calendar_quality": pl.String(),  # CalendarQuality member .value
     "sources": pl.List(pl.String()),  # equity: serving sources, in order-table rank
     "usage_classes": pl.List(pl.String()),  # equity: usage_class_of(sources[i]); None allowed

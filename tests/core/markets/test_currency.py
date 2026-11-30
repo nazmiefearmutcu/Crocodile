@@ -66,7 +66,7 @@ def test_parse_quote_unit_table(raw: str, expected: QuoteUnit) -> None:
 
 
 @pytest.mark.parametrize(
-    "raw", ["gbp", "gbx", "Gbp", "zac", "ila", "KWF", "GBP ", "", "XAU", "BGN"]
+    "raw", ["gbp", "gbx", "Gbp", "zac", "ila", "kwf", "KWf", "GBP ", "", "XAU", "BGN"]
 )
 def test_parse_quote_unit_refuses_to_guess(raw: str) -> None:
     with pytest.raises(UnknownCurrencyError):
@@ -135,3 +135,8 @@ def test_the_iso4217_loader_refuses_a_bad_row(
     monkeypatch.setattr(currency, "read_csv", lambda name, header: rows)
     with pytest.raises(ReferenceDataError):
         currency._table()
+
+
+def test_kuwaiti_fils_are_the_dinar_at_scale_three() -> None:
+    assert parse_quote_unit("KWF") == QuoteUnit("KWD", 3)
+    assert to_major(867, 3) == Decimal("0.867")
