@@ -389,3 +389,8 @@ def test_serves_follows_the_prefix_grammar() -> None:
 def test_tradingview_module_exports() -> None:
     assert tradingview.HOST == "scanner.tradingview.com"
     assert tradingview.SOURCE == "tradingview"
+
+
+@pytest.mark.parametrize("local", ["700", "0700", "00700"])
+def test_a_hong_kong_code_loses_its_leading_zeros_for_the_scanner(local: str) -> None:
+    assert ticker_of(LiveListing(mic="XHKG", local_symbol=local)) == "HKEX:700"

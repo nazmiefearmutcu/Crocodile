@@ -46,6 +46,7 @@ __all__ = [
     "LiveSource",
     "currency_of",
     "decode_json",
+    "hk_code",
     "local_datetime_ns",
     "millis_ns",
     "seconds_ns",
@@ -125,6 +126,20 @@ def local_datetime_ns(day: date, clock: time, tz: ZoneInfo) -> int:
     moment = datetime.combine(day, clock, tzinfo=tz)
     delta = moment - _EPOCH
     return (delta.days * 86_400 + delta.seconds) * _NS_PER_SECOND + delta.microseconds * 1_000
+
+
+def hk_code(local_symbol: str, width: int) -> str:
+    """A Hong Kong stock code in one publisher's spelling: ``700``, ``0700`` and ``00700`` are
+    one listing. Leading zeros are dropped and the code is padded back to ``width`` digits
+    (``0`` keeps no padding). A code that is not all digits is returned unchanged.
+
+    TradingView's scanner answers only ``HKEX:700`` (width 0) and Yahoo's chart only
+    ``0700.HK`` (width 4); a listing reached under either spelling must reach both.
+    """
+    if not local_symbol.isdigit():
+        return local_symbol
+    bare = local_symbol.lstrip("0") or "0"
+    return bare.zfill(width) if width > 0 else bare
 
 
 def timezone_of(mic: str) -> ZoneInfo:

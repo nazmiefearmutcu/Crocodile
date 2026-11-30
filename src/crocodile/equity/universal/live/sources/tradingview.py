@@ -45,6 +45,7 @@ from crocodile.equity.universal.live.base import (
     LivePayloadError,
     LiveSource,
     decode_json,
+    hk_code,
     to_float,
 )
 from crocodile.equity.universal.live.model import LiveListing, LiveSnapshot, LiveTier
@@ -92,9 +93,12 @@ def _grammar() -> PrefixGrammar:
 
 
 def ticker_of(listing: LiveListing) -> str | None:
-    """TradingView's ``CODE:LOCAL`` spelling of a listing, or ``None`` without a grammar row."""
+    """TradingView's ``CODE:LOCAL`` spelling of a listing, or ``None`` without a grammar row.
+
+    A Hong Kong code loses its leading zeros (``0700`` is ``HKEX:700``)."""
+    local = hk_code(listing.local_symbol, 0) if listing.mic == "XHKG" else listing.local_symbol
     try:
-        return _grammar().to_source(listing.local_symbol, listing.mic)
+        return _grammar().to_source(local, listing.mic)
     except (GrammarError, MarketError):
         return None
 

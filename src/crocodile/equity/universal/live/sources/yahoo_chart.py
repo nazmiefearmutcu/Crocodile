@@ -45,6 +45,7 @@ from crocodile.equity.universal.live.base import (
     LivePayloadError,
     LiveSource,
     decode_json,
+    hk_code,
     seconds_ns,
     to_float,
 )
@@ -109,12 +110,15 @@ def extra_suffixes() -> Mapping[str, str]:
 
 
 def yahoo_symbol(listing: LiveListing) -> str | None:
-    """Yahoo's spelling of a listing, or ``None`` when no table has a row for its market."""
+    """Yahoo's spelling of a listing, or ``None`` when no table has a row for its market.
+
+    A Hong Kong code is padded to Yahoo's four digits (``700`` is ``0700.HK``)."""
+    local = hk_code(listing.local_symbol, 4) if listing.mic == "XHKG" else listing.local_symbol
     try:
-        return _grammar().to_source(listing.local_symbol, listing.mic)
+        return _grammar().to_source(local, listing.mic)
     except (GrammarError, MarketError):
         suffix = extra_suffixes().get(listing.mic)
-        return f"{listing.local_symbol}{suffix}" if suffix is not None else None
+        return f"{local}{suffix}" if suffix is not None else None
 
 
 def _result(source: str, body: bytes) -> Mapping[str, Any] | None:

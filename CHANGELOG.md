@@ -27,6 +27,7 @@ Every market's tables can be filled now, open or closed: a derived tape where no
 
 ### Fixed
 
+- **Hong Kong codes reached only one publisher.** `700`, `0700` and `00700` are one listing, but Yahoo's chart answers only `0700.HK` and TradingView's scanner only `HKEX:700`, so a code typed without Yahoo's padding had no minute bars. `hk_code` (`crocodile.equity.universal.live.base`) spells the code for each source.
 - **Six markets traded Sunday to Thursday but were treated as Monday to Friday.** Iraq, Algiers, the Maldives, Libya, Muscat and Nepal now have a Friday-Saturday weekend (`weekend:curated`).
 
 ### Compatibility and limits

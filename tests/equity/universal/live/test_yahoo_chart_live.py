@@ -331,3 +331,12 @@ async def test_the_snapshot_from_the_source_is_last_tier_with_no_records() -> No
     assert snapshot.tier is LiveTier.LAST
     assert snapshot.prev_close == 314.75
     assert snapshot_records(snapshot) == []
+
+
+@pytest.mark.parametrize("local", ["700", "0700", "00700"])
+def test_a_hong_kong_code_is_padded_to_yahoos_four_digits(local: str) -> None:
+    assert yahoo_symbol(LiveListing(mic="XHKG", local_symbol=local)) == "0700.HK"
+
+
+def test_a_five_digit_hong_kong_code_keeps_its_digits() -> None:
+    assert yahoo_symbol(LiveListing(mic="XHKG", local_symbol="80737")) == "80737.HK"
