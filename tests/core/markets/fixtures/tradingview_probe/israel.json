@@ -1,0 +1,230 @@
+{
+ "data": [
+  {
+   "d": [
+    "ABOU",
+    525,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ABOU"
+  },
+  {
+   "d": [
+    "ABRA",
+    276.1,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ABRA"
+  },
+  {
+   "d": [
+    "ACCL",
+    210.5,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ACCL"
+  },
+  {
+   "d": [
+    "ACKR",
+    513,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ACKR"
+  },
+  {
+   "d": [
+    "ADGR",
+    378.3,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ADGR"
+  },
+  {
+   "d": [
+    "AFHL",
+    55170,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:AFHL"
+  },
+  {
+   "d": [
+    "AFPR",
+    18880,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:AFPR"
+  },
+  {
+   "d": [
+    "AFRE",
+    18900,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:AFRE"
+  },
+  {
+   "d": [
+    "AGRD",
+    258.3,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:AGRD"
+  },
+  {
+   "d": [
+    "ALAR",
+    34,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ALAR"
+  },
+  {
+   "d": [
+    "ALBA",
+    3225,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ALBA"
+  },
+  {
+   "d": [
+    "ALHE",
+    2733,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ALHE"
+  },
+  {
+   "d": [
+    "ALL",
+    2574,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ALL"
+  },
+  {
+   "d": [
+    "ALLT",
+    2689,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ALLT"
+  },
+  {
+   "d": [
+    "ALMA",
+    661.5,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ALMA"
+  },
+  {
+   "d": [
+    "ALMD",
+    30,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ALMD"
+  },
+  {
+   "d": [
+    "ALMY",
+    1598,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ALMY"
+  },
+  {
+   "d": [
+    "ALRE",
+    743.6,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ALRE"
+  },
+  {
+   "d": [
+    "ALTF",
+    587.3,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ALTF"
+  },
+  {
+   "d": [
+    "ALUMA",
+    72.2,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:ALUMA"
+  },
+  {
+   "d": [
+    "AMAL",
+    1609,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:AMAL"
+  },
+  {
+   "d": [
+    "AMAN",
+    1274,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:AMAN"
+  },
+  {
+   "d": [
+    "AMD",
+    799,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:AMD"
+  },
+  {
+   "d": [
+    "AMDA",
+    167.4,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:AMDA"
+  },
+  {
+   "d": [
+    "AMOT",
+    1910,
+    "ILA",
+    "TASE"
+   ],
+   "s": "TASE:AMOT"
+  }
+ ],
+ "totalCount": 1052
+}

@@ -37,6 +37,7 @@ HKEX,XHKG,1,hongkong,1,verified:2026-11-11
 HNX,HSTC,1,vietnam,ADC,verified:2026-11-11
 HOSE,XSTC,1,vietnam,HT1,verified:2026-11-08
 IDX,XIDX,1,indonesia,AADI,verified:2026-11-11
+JSE,XJSE,1,rsa,ABG,verified:2026-11-30
 KRX,XKRX,1,korea,000020,verified:2026-11-11
 LJSE,XLJU,1,slovenia,CICG,verified:2026-11-11
 LSE,XLON,1,uk,0GOZ,verified:2026-11-11
@@ -74,6 +75,7 @@ SIX,XSWX,1,switzerland,100GBA,verified:2026-11-11
 SWB,XSTU,1,germany,01H,verified:2026-11-11
 SZSE,XSHE,1,china,000001,verified:2026-11-11
 TADAWUL,XSAU,1,ksa,1010,verified:2026-11-11
+TASE,XTAE,1,israel,AMOT,verified:2026-11-30
 TPEX,ROCO,1,taiwan,00411A,verified:2026-11-11
 TRADEGATE,TGAT,1,germany,01P,verified:2026-11-11
 TSE,XJPX,1,japan,1301,verified:2026-11-11

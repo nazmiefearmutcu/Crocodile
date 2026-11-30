@@ -32,8 +32,8 @@
       "license": "Exchange codes observed in TradingView scanner responses; TradingView terms not read (grey source, spec 0); codes are identifiers, no market data is shipped.",
       "notes": "HSTC's measured codes are HNX (primary) and UPCOM (segment XHNX, demoted to 0) since the 2026-11-11 sweep; codes the sweep saw without an unambiguous MIC stay unmapped.",
       "retrieved": "2026-11-08",
-      "rows": 85,
-      "sha256": "a979044b236b415465d9a0643a14a28102a029398d4123ca2c8e3b34185df00d",
+      "rows": 87,
+      "sha256": "0f601f016755fa4b43dd1304d86721b65ee6362276447889c79bc8bd5eb4f160",
       "source": "curated from tests/core/markets/fixtures/tradingview_probe/*.json (scanner responses 2026-11-08, and the 2026-11-11 market sweep for the rows added then)"
     },
     "grammar_yahoo_chart.csv": {

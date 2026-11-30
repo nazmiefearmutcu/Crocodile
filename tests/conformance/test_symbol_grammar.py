@@ -21,7 +21,8 @@ from typing import Any
 import pytest
 
 from crocodile.core.markets import _data
-from crocodile.core.markets.errors import NoGrammarForMarket
+from crocodile.core.markets.currency import parse_quote_unit
+from crocodile.core.markets.errors import NoGrammarForMarket, UnknownCurrencyError
 from crocodile.core.markets.exchanges import ExchangeRegistry
 from crocodile.core.markets.grammar import (
     EVIDENCE_STATUSES,
@@ -87,6 +88,7 @@ _TRADINGVIEW_MICS = frozenset(
         "XIDX",
         "XIST",
         "XJPX",
+        "XJSE",
         "XKAR",
         "XKLS",
         "XKRX",
@@ -120,6 +122,7 @@ _TRADINGVIEW_MICS = frozenset(
         "XSTO",
         "XSTU",
         "XSWX",
+        "XTAE",
         "XTAI",
         "XTAL",
         "XTSE",
@@ -221,10 +224,11 @@ def test_every_sample_local_is_a_valid_listing_local(source: str, row: Any) -> N
 def test_every_evidence_cell_names_a_known_status_and_a_date(source: str, row: Any) -> None:
     status, _, day = row.evidence.partition(":")
     assert status in EVIDENCE_STATUSES
-    # TradingView rows: the 2026-11-08 probes, or the 2026-11-11 market sweep (task 11b)
+    # TradingView rows: the 2026-11-08 probes, the 2026-11-11 market sweep (task 11b), or the
+    # 2026-11-30 probes of the two markets that quote in minor units (Tel Aviv, Johannesburg)
     dates = {date(2026, 11, 8)}
     if source == "tradingview":
-        dates.add(date(2026, 11, 11))
+        dates |= {date(2026, 11, 11), date(2026, 11, 30)}
     assert date.fromisoformat(day) in dates
 
 
@@ -271,8 +275,21 @@ def test_the_yahoo_and_google_tables_are_reproducible_from_the_matrix() -> None:
     assert google_rows == _data.read_csv("grammar_google_finance.csv", _GOOGLE_HEADER)
 
 
+def _quotes_in_the_market_unit(unit: str, mic: str) -> bool:
+    """The sample's quote unit is the market's: its ISO code, or the minor-unit spelling of that
+    code at the scale the market quotes in (``ILA`` for agorot on XTAE, ``ZAC`` for cents on
+    XJSE). A minor unit the market does not quote in never backs a row."""
+    info = ExchangeRegistry().get(mic)
+    if unit == info.currency:
+        return True
+    try:
+        parsed = parse_quote_unit(unit)
+    except UnknownCurrencyError:
+        return False
+    return parsed.currency == info.currency and parsed.price_scale == info.quote_scale == 2
+
+
 def test_tradingview_rows_are_backed_by_the_committed_probes() -> None:
-    currencies = {info.mic: info.currency for info in ExchangeRegistry().all()}
     for row in load_grammar("tradingview").rows:
         path = _PROBES / f"{row.market}.json"
         assert path.is_file(), path
@@ -281,7 +298,7 @@ def test_tradingview_rows_are_backed_by_the_committed_probes() -> None:
         backed = any(
             item["s"] == f"{row.code}:{row.sample_local}"
             and item["d"][0] == row.sample_local
-            and item["d"][2] == currencies[row.mic]
+            and _quotes_in_the_market_unit(item["d"][2], row.mic)
             and item["d"][3] == row.code
             for item in payload["data"]
         )
