@@ -293,7 +293,8 @@
    "last": "<br>\\s*([0-9.,]+)"
   },
   "attribution": "Source: Cayman Islands Stock Exchange (csx.ky)",
-  "evidence": "2026-11-12"
+  "notes": "JSON served as text/html; 42 fund and equity tickers on 2026-11-30",
+  "evidence": "2026-11-30"
  },
  {
   "id": "csx_cambodia",
@@ -372,25 +373,38 @@
  {
   "id": "lsx",
   "mic": "XLAO",
-  "url": "http://lsx.com.la/api-server/api/stock",
+  "url": "http://lsx.com.la/api/live/api/stock/trading",
   "format": "json",
   "fields": {
    "symbol": "INameEnglishAbbrev",
    "isin": "ICode",
-   "name": "INameEnglish",
    "last": "TPrice",
-   "open": "OPrice",
-   "high": "HPrice",
-   "low": "LPrice",
-   "volume": "ATVolume",
-   "turnover": "ATValue"
+   "volume": "ATVolume"
   },
   "rows": [
    "data"
   ],
   "currency": "LAK",
   "attribution": "Source: Lao Securities Exchange (lsx.com.la)",
-  "evidence": "2026-11-12"
+  "notes": "the site's anonymous read path (its client sends this GET without a token); the old api-server path answers 404 since the 2026 site rebuild",
+  "evidence": "2026-11-30"
+ },
+ {
+  "id": "dse_tanzania",
+  "mic": "XDAR",
+  "url": "https://www.dse.co.tz/en",
+  "format": "html_items",
+  "rows": [
+   "li:has(> span[translate=no])"
+  ],
+  "fields": {
+   "symbol": "span[translate=no]",
+   "last": "span:nth-of-type(2)"
+  },
+  "currency": "TZS",
+  "attribution": "Source: Dar es Salaam Stock Exchange (dse.co.tz)",
+  "evidence": "2026-11-30",
+  "notes": "The home page's ticker strip: one li per security with its symbol, its last price and its change, repeated for the scroll. 32 securities on 2026-11-30 (equities, cross-listings and ETFs). No volume, bid or ask."
  },
  {
   "id": "afx_luse",

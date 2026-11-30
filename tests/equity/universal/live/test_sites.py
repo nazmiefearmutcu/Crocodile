@@ -490,7 +490,7 @@ def test_a_body_that_is_not_json_is_refused() -> None:
 
 def test_every_shipped_spec_validates_and_its_ids_are_unique() -> None:
     specs = load_specs()
-    assert len(specs) == 50
+    assert len(specs) == 51
     ids = [spec.id for spec in specs]
     assert len(set(ids)) == len(ids)
     for spec in specs:
@@ -617,6 +617,28 @@ def test_the_book_tier_follows_the_mapped_bid_and_ask() -> None:
                 ("PPAP", "KH1000040001"),
                 ("DBDE", "KH1000150008"),
                 ("JSL", "KH1000160007"),
+            ],
+        ),
+        (
+            "dse_tanzania",
+            "dse_tanzania/en.html",
+            [
+                ("AFRIPRISE", None),
+                ("CRDB", None),
+                ("DCB", None),
+                ("DSE", None),
+                ("IEACLC-ETF", None),
+            ],
+        ),
+        (
+            "lsx",
+            "lsx/stock_trading.json",
+            [
+                ("BCEL", "LA3000010006"),
+                ("EDL-Gen", "LA3000020005"),
+                ("PTL", "LA3000040003"),
+                ("SVN", "LA3000050002"),
+                ("PCD", "LA3000060001"),
             ],
         ),
         (
@@ -948,6 +970,20 @@ async def test_a_redirect_and_a_200_bot_page_are_walls_on_a_json_spec() -> None:
         )
     assert challenge.value.reason is UnservableReason.BOT_CHALLENGE
     assert len(seen) == 1
+
+
+async def test_a_json_body_labelled_html_is_read_and_an_html_page_is_still_a_wall() -> None:
+    body = _body("csx_cayman/TickerDataMF.json")
+    fetch, _seen = _fake(lambda req: _response(200, body, "text/html", req.url))
+    rows = await SHIPPED_CLASS["csx_cayman"](fetch).board("XCAY", captured_ns=CAPTURED_NS)
+    assert [(r.listing.local_symbol, r.last) for r in rows][:2] == [
+        ("AASALAU", 124.663),
+        ("AASALNU", 109.719),
+    ]
+    fetch, _seen = _fake(lambda req: _response(200, b"<html>Access denied</html>", "text/html"))
+    with pytest.raises(SourceUnservableError) as wall:
+        await SHIPPED_CLASS["csx_cayman"](fetch).board("XCAY", captured_ns=CAPTURED_NS)
+    assert wall.value.reason is UnservableReason.BOT_CHALLENGE
 
 
 async def test_a_form_spec_posts_its_form_through_the_fetcher() -> None:

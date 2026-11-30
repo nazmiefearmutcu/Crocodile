@@ -650,7 +650,15 @@ class SiteLive(LiveSource):
             return
         if self.spec.format in ("json", "csv"):
             # A 2xx HTML page where data was expected is a bot or consent wall, not a payload
-            # error: it must not be walked back over by a {date} spec.
+            # error: it must not be walked back over by a {date} spec. A JSON body a server
+            # labels text/html (Cayman's ticker) is the payload: the test reads the body, which
+            # a wall page never opens with an object or an array.
+            if (
+                self.spec.format == "json"
+                and 200 <= response.status <= 299
+                and response.body.lstrip()[:1] in (b"{", b"[")
+            ):
+                return
             raise_if_unservable(
                 response, source=self.name, expect="json" if self.spec.format == "json" else "text"
             )

@@ -29,6 +29,7 @@ import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+import crocodile
 from crocodile.core.markets.exchanges import ExchangeRegistry
 from crocodile.core.markets.grammar import PrefixGrammar, SuffixGrammar, load_grammar
 from crocodile.equity.universal.live.feed import LiveFeed
@@ -262,7 +263,7 @@ def markdown(rows: list[Row], when: str) -> str:
     ok = [row for row in rows if row.status == "ok"]
     by_tier = {tier: sum(1 for row in ok if row.tier == tier) for tier in ("l2", "l1", "last")}
     lines = [
-        "# Live market coverage (Crocodile 0.5.0)",
+        f"# Live market coverage (Crocodile {crocodile.__version__})",
         "",
         f"Measured on {when} by `scripts/measure_live_coverage.py`: one listing per market,",
         "one poll, through the live source chain of `crocodile.equity.universal.live`. A row is",
